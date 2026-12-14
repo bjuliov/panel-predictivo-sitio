@@ -23,7 +23,8 @@ const SISTEMA =
   "Todas las cifras son ficticias. Analizas lugares y hechos, nunca personas. Responde en español de Chile.";
 
 function correoPermitido(yo, env) {
-  const lista = String(env.CORREOS_PERMITIDOS || "").toLowerCase().split(/[\s,;]+/).filter(Boolean);
+  // Toma solo lo que parece un correo: tolera comas, espacios, saltos de línea, comillas o acentos graves pegados.
+  const lista = String(env.CORREOS_PERMITIDOS || "").toLowerCase().match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/g) || [];
   if (!lista.length || yo.via !== "access") return true;  // sin lista, o ingreso con la clave del equipo
   return lista.includes(String(yo.email || "").toLowerCase());
 }
