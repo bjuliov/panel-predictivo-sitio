@@ -1,0 +1,8 @@
+{
+  // Panel predictivo del Observatorio 1405. "name" = nombre del Worker en Cloudflare.
+  "name": "panel-predictivo-sitio",
+  "main": "worker.js",
+  "compatibility_date": "2025-06-01",
+  "keep_vars": true,
+  "assets": { "directory": "./publico", "binding": "ASSETS", "run_worker_first": true }
+}

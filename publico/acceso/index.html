@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Observatorio de Seguridad · Lo Barnechea 1405</title>
+<link rel="icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font-family:"Avenir Next LT Pro","Avenir Next",Avenir,"Nunito Sans","Segoe UI",system-ui,sans-serif;color:#2b2d30;background:#5B6770 url("fondo.jpg") center/cover no-repeat fixed;
+ display:flex;align-items:center;justify-content:center;padding:24px 16px}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(17,20,24,.15),rgba(17,20,24,.35));pointer-events:none}
+.tarjeta{position:relative;width:100%;max-width:460px;background:#fff;border-radius:22px;padding:44px 40px 34px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.logo{width:76px;height:76px;display:block}
+.sec{color:#E95E38;font-size:14px;margin:22px 0 2px}.sec b{font-weight:400;margin:0 6px}
+h1{font-size:28px;line-height:1.15;margin:0 0 8px;color:#2b2d30;font-weight:700}
+.sub{margin:0 0 26px;color:#6D6E71;font-size:15px}
+label{display:block;font-size:14px;color:#2b2d30;margin:0 0 6px}
+input{width:100%;height:46px;border:1px solid #c3c2b7;border-radius:10px;padding:0 14px;font:inherit;font-size:15px;background:#fafafa;margin-bottom:16px}
+input:focus{outline:none;border-color:#E95E38;box-shadow:0 0 0 3px rgba(233,94,56,.18);background:#fff}
+.err{display:none;color:#b42d2c;font-size:13px;margin:-6px 0 14px}.err.ver{display:block}
+.mal input{border-color:#d03b3b}
+button{width:100%;height:46px;border:0;border-radius:999px;background:#E95E38;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px}
+button:hover{background:#d4502c}
+.pie{text-align:center;margin:22px 0 0;color:#6D6E71;font-size:13px}
+@media (max-width:480px){.tarjeta{padding:32px 22px 26px;border-radius:18px}h1{font-size:24px}}
+</style></head><body>
+<main class="tarjeta">
+ <img class="logo" src="logo.png" alt="Lo Barnechea 1405 Seguridad">
+ <p class="sec">1405<b>│</b>Observatorio de Seguridad</p>
+ <h1>¡Te damos la bienvenida!</h1>
+ <p class="sub">Ingresa con tu usuario y clave.</p>
+ <form method="post" action="/acceso/" id="f">
+  <input type="hidden" name="r" id="r">
+  <label for="usuario">Usuario</label><input id="usuario" name="usuario" autocomplete="username" required autofocus>
+  <label for="clave">Clave</label><input id="clave" name="clave" type="password" autocomplete="current-password" required>
+  <p class="err" id="err" role="alert">Usuario o clave incorrectos.</p>
+  <button type="submit">Ingresar</button>
+ </form>
+ <p class="pie">Panel predictivo · espacio de trabajo con datos ficticios.</p>
+</main>
+<script>
+try{const q=new URLSearchParams(location.search);document.getElementById("r").value=q.get("r")||"/";
+ if(q.get("e")){document.getElementById("err").classList.add("ver");document.getElementById("f").classList.add("mal")}}catch(e){}
+</script>
+</body></html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto predictivo del Observatorio 1405</title>
+<meta name="claude:search" content="Página que explica de forma simple el proyecto de productos predictivos de un observatorio municipal de seguridad: flujo de datos desde las fuentes hasta las decisiones, qué se predice, preguntas con modelos candidatos que se eligen por delito, carta Gantt de siete meses, costos estimados con calculadora y metodología de control. Diseño limpio en naranjo, grafito y petróleo que se adapta al teléfono.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: simple y directo (KISS): una idea por sección, sin repetir datos.
+   IDEA: el proyecto como una línea de producción: entra dato, sale decisión, y la decisión vuelve a medirse.
+   PICTURE: el flujo en bloques HTML que se apilan en el teléfono; la Gantt como segunda pieza.
+   COLOUR and TYPE: estilo 1405 — blanco, grafito, naranjo (hecho registrado), petróleo (denuncia); Nunito Sans.
+   LAYOUT: una columna de hasta 1100px; todo se apila bajo 820px. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#181b1f);--ink:light-dark(#25292E,#eceef0);--mut:light-dark(#5b636b,#a4abb3);--line:light-dark(#e2e4e7,#33383e);--pan:light-dark(#f4f5f6,#22262b);--nar:light-dark(#E65F3C,#f07a58);--pet:light-dark(#176D80,#4fb0c4);--cel:light-dark(#2f8fa3,#6cc3d3);--bur:light-dark(#8e2a3b,#d8788a);--gra:light-dark(#4a5058,#9aa2ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",Avenir,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .45em}h1{font-size:clamp(30px,5vw,48px);font-weight:800}h2{font-size:clamp(24px,3.2vw,32px);font-weight:800}h3{font-size:18px;font-weight:800}
+p{max-width:68ch;margin:0 0 1em}.mut{color:var(--mut)}.sm{font-size:14px}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}.in{max-width:1100px;margin:0 auto}.alt{background:var(--pan)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:800;font-size:14px;border-bottom:2px solid var(--ink)}td.n,th.n{text-align:right;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}.dh{background:var(--nar)}.dd{background:var(--pet)}
+html{scroll-padding-top:64px}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:640px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:800;font-size:12px;color:var(--mut)}.stack td:empty{display:none}.stack td.n{text-align:start}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{border-top:6px solid var(--nar)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.kpi b{display:block;font-size:clamp(24px,3.2vw,36px);font-weight:800;line-height:1.1}.kpi span{font-size:14px;color:var(--mut)}.kpi:first-child b{color:var(--nar)}
+nav.sec{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.sec .scroll{display:flex;gap:2px;max-width:1100px;margin:0 auto;padding:4px max(5vw,16px)}
+nav.sec a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:12px 10px;border-radius:6px}nav.sec a:hover,nav.sec a:focus-visible{background:var(--pan);outline:2px solid var(--nar)}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band top"><div class="in">
+<p class="mut sm">Observatorio de Seguridad Ciudadana · Lo Barnechea · Diciembre 2026</p>
+<h1>Dos objetivos, seis preguntas, siete meses</h1>
+<p>Modelamos el <b><span class="dot dh"></span>hecho registrado</b> para decidir dónde y cuándo actuar, y la <b><span class="dot dd"></span>denuncia</b> para seguir tendencias. Para cada delito se prueban varios modelos y se queda el que mejor predice. Producción en julio de 2027.</p>
+<div class="kpis">
+<div class="kpi"><b>Julio 2027</b><span>en producción (antes: octubre)</span></div>
+<div class="kpi"><b>Marzo</b><span>primer pronóstico: robo en lugar habitado</span></div>
+<div class="kpi"><b>6 preguntas</b><span>cada una con modelos candidatos</span></div>
+<div class="kpi"><b id="kCost">—</b><span>costo adicional estimado</span></div>
+</div>
+</div></header>
+
+<nav class="sec" aria-label="Secciones"><div class="scroll">
+<a href="./">← Panel</a><a href="#flujo">Flujo</a><a href="#predice">Qué se predice</a><a href="#modelos">Modelos</a><a href="#gantt">Gantt</a><a href="#costos">Costos</a><a href="#metodo">Metodología</a>
+</div></nav>
+
+<style>
+.fl{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:6px;margin-top:20px}
+.col h3{font-size:13px;color:var(--mut);margin:0 0 8px}
+.col button{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:44px;margin:0 0 6px;padding:8px 10px;font:inherit;font-size:14px;font-weight:600;text-align:left;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;cursor:pointer}
+.col button:hover,.col button:focus-visible{border-color:var(--nar);outline:none}.col button[aria-pressed=true]{border-color:var(--nar);box-shadow:inset 4px 0 0 var(--nar)}
+.col.db button{min-height:120px;font-size:16px;font-weight:800;border-color:var(--nar)}
+.ar{text-align:center;color:var(--gra);font-size:20px;font-weight:800}
+.loop{margin-top:14px;padding:12px 14px;border:1.5px dashed var(--gra);border-radius:8px;font-size:15px}
+.det{margin-top:16px;background:var(--pan);border-radius:10px;padding:18px 20px;border-left:5px solid var(--nar)}
+.det p{margin:.3em 0}
+@media(max-width:820px){.fl{grid-template-columns:minmax(0,1fr)}.ar{transform:rotate(90deg);line-height:1}.col .bs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px}.col.db .bs{grid-template-columns:minmax(0,1fr)}.col.db button{min-height:56px}}
+</style>
+<section class="band" id="flujo"><div class="in">
+<h2>El flujo: los datos entran, se ordenan, se predicen y vuelven como decisiones</h2>
+<p class="mut">Toca un bloque para ver qué hace.</p>
+<div class="fl" id="fl"></div>
+<div class="loop"><b>↺ La vuelta:</b> cada medida aplicada se registra en la base, se mide su efecto y el lugar se vuelve a auditar en terreno.</div>
+<div class="det" id="det" aria-live="polite"></div>
+</div></section>
+
+<style>
+.funnel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.st{border-radius:10px;padding:16px;background:var(--bg);border-top:5px solid var(--gra)}.st.h{border-color:var(--nar)}.st.d{border-color:var(--pet)}
+.st>b{font-size:17px;display:block;margin-bottom:4px}.st p{margin:6px 0;font-size:15px}
+@media(max-width:820px){.funnel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="predice"><div class="in">
+<h2>Qué se predice</h2>
+<div class="funnel">
+<div class="st"><b>Delito ocurrido</b><p>No se ve completo: según la ENUSC 2025, 58,7 % de los delitos violentos contra hogares no llega a las instituciones.</p><p class="mut sm">Se usa para corregir y controlar.</p></div>
+<div class="st h"><b>1 · Hecho registrado</b><p>Cecoco + Carabineros. Tiene lugar y hora.</p><p class="sm"><b>Responde:</b> dónde y cuándo actuar.</p></div>
+<div class="st d"><b>2 · Denuncia en Fiscalía</b><p>Oficial y comparable con otras comunas, pero llega con desfase.</p><p class="sm"><b>Responde:</b> cuántos casos y qué tendencia.</p></div>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Delito</th><th>¿Se modela por lugar?</th><th>¿Se modela su serie?</th><th>Orden</th></tr></thead><tbody id="tDel"></tbody></table></div>
+</div></section>
+
+<style>
+.sel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:20px 0 24px;padding:0;list-style:none;counter-reset:s}
+.sel li{background:var(--pan);border-radius:8px;padding:12px;font-size:14px;counter-increment:s}.sel li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pet);color:#fff;font-weight:800;font-size:13px;margin-bottom:6px}
+.sel b{display:block;font-size:15px}
+@media(max-width:820px){.sel{grid-template-columns:minmax(0,1fr)}.sel li{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:start}.sel li::before{margin:0}}
+</style>
+<section class="band" id="modelos"><div class="in">
+<h2>Modelos: se parte de preguntas, no de un método</h2>
+<p>Los métodos de la tabla son <b>candidatos sugeridos</b>. Para cada delito, el modelo final lo deciden la bibliografía, el equipo y el rendimiento de cada candidato, así que puede ser distinto para cada uno.</p>
+<ol class="sel">
+<li><span><b>Bibliografía</b>propone candidatos para la pregunta</span></li>
+<li><span><b>Prueba por delito</b>en meses no vistos</span></li>
+<li><span><b>Comparación</b>con una regla simple: debe ganarle por 5 %</span></li>
+<li><span><b>Decisión del equipo</b>elige el mejor y lo deja en una ficha</span></li>
+<li><span><b>Revisión mensual</b>se cambia o se retira si empeora</span></li>
+</ol>
+<div class="scroll"><table class="stack"><thead><tr><th>Pregunta</th><th>Objetivo</th><th>Candidatos sugeridos</th><th>Regla simple a superar</th></tr></thead><tbody id="tMod"></tbody></table></div>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.chip{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:7px}
+.chip[aria-pressed=true]{border-color:var(--ink)}.chip[aria-pressed=false]{opacity:.5}.chip:focus-visible{outline:2px solid var(--nar);outline-offset:2px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.gr{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr);align-items:center;min-height:34px;border-bottom:1px solid var(--line)}
+.gr .lb{font-size:14px;padding:5px 10px 5px 0;line-height:1.25}
+.tl{position:relative;height:34px}
+.bar{position:absolute;top:10px;height:14px;border-radius:4px;background:var(--c)}.bar.cont{opacity:.3}
+.gh{font-size:12px;font-weight:800;color:var(--mut);border-bottom:2px solid var(--ink)}
+.mo{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);padding-left:4px;line-height:34px;white-space:nowrap}
+.grp .lb{font-weight:800;padding-top:12px}
+.dia{position:absolute;top:11px;width:12px;height:12px;transform:translateX(-50%) rotate(45deg);background:var(--ink)}
+.hit{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.hit li{font-size:14px;border-left:3px solid var(--ink);padding:2px 0 2px 10px}.hit b{display:block}
+.tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:9px 12px;border-radius:8px;max-width:280px;opacity:0}
+@media(max-width:640px){.gr{grid-template-columns:minmax(0,1fr);border-bottom:0}.gr .lb{font-size:14px;padding:8px 0 2px}.tl{height:22px;border-bottom:1px solid var(--line)}.bar{top:4px}.dia{top:5px}.gh .lb{display:none}.gh .tl{height:28px;border:0}.mo{line-height:28px}.mo span.l{display:none}}
+@media(min-width:641px){.mo span.s{display:none}}
+</style>
+<section class="band alt" id="gantt"><div class="in">
+<h2>Carta Gantt: enero a julio de 2027</h2>
+<p class="mut">Datos, terreno y modelos parten juntos en enero. Toca una barra para ver fechas y entregable.</p>
+<div class="chips" id="chips" role="group" aria-label="Filtrar por frente"></div>
+<div id="gt"></div>
+<ul class="hit" id="hit"></ul>
+</div></section>
+
+<style>
+.cost{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.ctl label{font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:5px}
+.ctl input,.ctl select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.ctl input:focus-visible,.ctl select:focus-visible{outline:2px solid var(--nar)}
+.tot{background:var(--ink);color:var(--bg);border-radius:10px;padding:20px}
+.tot b{font-size:clamp(30px,5vw,42px);display:block;line-height:1.05;white-space:nowrap}.tot p{margin:6px 0 0;font-size:14px;opacity:.85}
+.br{margin:10px 0}.br div{display:flex;justify-content:space-between;gap:10px;font-size:14px}.br div span:last-child{white-space:nowrap;font-weight:800}
+.br i{display:block;height:8px;border-radius:4px;background:var(--nar);margin-top:4px}
+@media(max-width:820px){.cost{grid-template-columns:minmax(0,1fr)}.cost>div:last-child{order:-1}}@media(max-width:480px){.ctl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="costos"><div class="in">
+<h2>Costos: lo caro son las horas de terreno</h2>
+<p class="mut sm">Montos referenciales para planificar. Las horas del equipo del Observatorio no se cuentan porque ya están en su dotación.</p>
+<div class="cost">
+<div>
+<div class="ctl">
+<label>Agente de IA<select id="iOpt"><option value="B">B: agente propio + modelo por API</option><option value="BC">B + prueba de C con GPU</option></select></label>
+<label>Tipo de cambio (CLP por USD)<input id="iFx" type="number" inputmode="numeric" min="500" step="10" value="950"></label>
+<label>Hexágonos del despliegue<input id="iHex" type="number" inputmode="numeric" min="0" step="10" value="220"></label>
+<label>Observadores<select id="iObs"><option value="1">Se pagan horas aparte</option><option value="0">Los hace el equipo</option></select></label>
+<label>Valor hora de observador (CLP)<input id="iHr" type="number" inputmode="numeric" min="0" step="500" value="9000"></label>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Ítem</th><th>Supuesto</th><th class="n">CLP</th></tr></thead><tbody id="tCost"></tbody></table></div>
+</div>
+<div><div class="tot"><span class="sm">Total adicional, enero a julio</span><b id="cTot">—</b><p id="cTotU"></p></div><div id="cBars"></div></div>
+</div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.rules{padding-left:18px;margin:0}.rules li{margin:6px 0}
+.obs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}.obs span{background:var(--bg);border-radius:6px;padding:7px 11px;font-size:14px;font-weight:600}.obs em{color:var(--mut);font-style:normal}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="metodo"><div class="in">
+<h2>Metodología: todo queda escrito para responder observaciones</h2>
+<div class="two">
+<div><h3>Cinco reglas</h3><ol class="rules sm">
+<li><b>Lugares y hechos, nunca personas.</b></li>
+<li><b>Se prueba con meses no vistos</b>, nunca con los datos usados para entrenar.</li>
+<li><b>Se publica solo si le gana a la regla simple</b> por 5 %; se retira si pierde dos meses seguidos.</li>
+<li><b>Cada resultado lleva fecha de corte, versión y límites.</b></li>
+<li><b>Los registros reales solo se trabajan en equipos municipales</b>; al agente de IA llegan solo agregados.</li>
+</ol>
+<p class="sm" style="margin-top:12px"><b>Ficha de cada modelo:</b> pregunta, delito, datos, estudios de respaldo, candidatos probados y por qué se eligió uno, desempeño, límites, responsable y versión.</p></div>
+<div><h3>Si llega una observación</h3>
+<div class="obs"><span>Registrar</span><em>→</em><span>Clasificar</span><em>→</em><span>Responder</span><em>→</em><span>Corregir</span></div>
+<ol class="rules sm">
+<li><b>Registrar</b> en la bitácora quién observa, qué producto y qué versión.</li>
+<li><b>Clasificar:</b> error de dato, supuesto del método, lectura o uso del producto.</li>
+<li><b>Responder</b> en 5 días hábiles con la ficha y la prueba.</li>
+<li><b>Corregir</b> con una versión nueva o una nota en el producto, y revisarlo en el comité mensual.</li>
+</ol></div>
+</div>
+<h3 style="margin-top:28px">Riesgos del plan corto</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Riesgo</th><th>Qué hacemos</th></tr></thead><tbody id="tRisk"></tbody></table></div>
+<p class="mut sm" style="margin-top:20px">Basado en la hoja de ruta de productos predictivos (10-dic-2026), el catálogo de modelos y la revisión bibliográfica del Observatorio.</p>
+</div></section>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Flujo */
+const COLS=[
+['Fuentes','',[['Cecoco','Sucesos de la central municipal con lugar, hora y relato. Cada semana.'],['Carabineros','Denuncias y detenciones. Excel semanal.'],['Fiscalía','Denuncias por delito, con fecha y lugar. Cada mes.'],['FRMO y STOP','Cifras comparables con otras comunas.'],['Recursos','Cámaras, pórticos, drones, patrullaje y medidas aplicadas.'],['Terreno','Auditoría de entorno en hexágonos de 200 m: luz, visibilidad, accesos, mantención.'],['Contexto','Censo, sectores PLADECO, predios y movilidad.']]],
+['Ordenar','',[['Ingesta','Scripts que cargan cada fuente cada semana y guardan la versión.'],['Diccionario','Un solo código por delito para todas las fuentes.'],['Vínculo hecho–denuncia','Une hechos y denuncias por tipo, fecha y lugar para medir qué parte se denuncia.'],['Calidad','Informe automático cada lunes: duplicados, vacíos y errores de ubicación.']]],
+['Guardar','db',[['Base PostGIS','Una sola base con hechos, denuncias, entorno, recursos y medidas. Todo producto lee desde aquí, con fecha de corte.']]],
+['Predecir','',[['Cuántos casos','Pronóstico mensual por delito.'],['Dónde y cuándo','Prioridad semanal por hexágono y turno.'],['Repetición cercana','Alerta de riesgo alrededor de un robo reciente.'],['Entorno','Qué rasgos del lugar se asocian al delito.'],['Brecha de denuncia','Qué parte de los hechos llega a Fiscalía.'],['Efecto de medidas','Si una medida funcionó.']]],
+['Usar','',[['Panel de riesgo','Mapa de prioridad, series, alertas y seguimiento de medidas.'],['Geoagente','Responde pedidos con mapas, gráficos, tablas e informes usando las cifras de la base.'],['Informes y portal','Boletín, minutas del jueves y portal 1405.']]]];
+let h='';COLS.forEach((c,i)=>{if(i)h+='<div class="ar" aria-hidden="true">→</div>';h+=`<div class="col ${c[1]}"><h3>${c[0]}</h3><div class="bs">${c[2].map(b=>`<button type="button" aria-pressed="false" data-t="${esc(b[0])}">${esc(b[0])}</button>`).join('')}</div></div>`});
+$('#fl').innerHTML=h;
+const ALL={};COLS.forEach(c=>c[2].forEach(b=>ALL[b[0]]=[c[0],b[1]]));
+const show=t=>{document.querySelectorAll('#fl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('#det').innerHTML=`<p class="sm mut">${esc(ALL[t][0])}</p><p><b>${esc(t)}.</b> ${esc(ALL[t][1])}</p>`};
+$('#fl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
+show('Base PostGIS');
+
+/* Delitos */
+const DEL=[['Robo en lugar habitado','Sí','Sí','Primero (marzo)'],['Robo de vehículo','Sí','Sí','Segundo (mayo)'],['Robo con violencia o intimidación','Con cautela','Sí','Segundo, con nota de cifra oculta'],['Violencia intrafamiliar','No','Solo agregado','Análisis aparte'],['Fraude con tarjetas','No (sin lugar físico)','Sí','Solo series de denuncia']];
+$('#tDel').innerHTML=DEL.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):'<b>'+esc(c)+'</b>'}</td>`).join('')}</tr>`).join('');
+
+/* Modelos */
+const OBJ={h:'<span class="dot dh"></span>Hecho',d:'<span class="dot dd"></span>Denuncia',hd:'<span class="dot dh"></span><span class="dot dd"></span>Ambos'};
+const M=[['¿Cuántos casos habrá el próximo mes?','hd','SARIMA, Poisson o binomial negativa, suavizamiento exponencial','Mismo mes del año anterior'],
+['¿Qué lugares y turnos priorizar?','h','Densidad retrospectiva, terreno de riesgo, random forest','Puntos calientes de las últimas 8 semanas'],
+['¿Sube el riesgo tras un robo?','h','Prueba de Knox, modelos autoexcitados','Sin alerta'],
+['¿Qué rasgos del entorno pesan?','h','Regresión de conteo espacial, modelos multinivel','Modelo sin factores de entorno'],
+['¿Qué parte se denuncia y con qué desfase?','hd','Emparejamiento hecho–denuncia, análisis de supervivencia','Proporción histórica fija'],
+['¿Funcionó la medida?','hd','Series interrumpidas, diferencias en diferencias','Antes y después simple']];
+$('#tMod').innerHTML=M.map(m=>`<tr><td><b>${esc(m[0])}</b></td><td style="white-space:nowrap">${OBJ[m[1]]}</td><td>${esc(m[2])}</td><td>${esc(m[3])}</td></tr>`).join('');
+
+/* Gantt */
+const F={M:['Modelos','--nar'],D:['Datos','--pet'],T:['Terreno','--cel'],S:['Sistemas','--gra'],G:['Metodología','--bur']};
+const T=[
+['D','Base y diccionario de delitos',0,4,'Base PostGIS provisoria con el histórico y un código por delito'],
+['D','Ingesta y control de calidad',1,4,'Carga semanal automática con informe de calidad'],
+['D','Recorridos de patrullaje',2,4,'Capa de exposición por zona, fecha y turno'],
+['D','Vínculo hecho–denuncia',3,4,'Tabla de pares con su desfase'],
+['D','Calidad semanal (continua)',5,25,'Informe cada lunes',1],
+['T','Instrumento y barrido virtual',0,7,'Formulario móvil, manual y primera medición con Street View'],
+['T','Piloto de 40 hexágonos',8,3,'Doble observador y confiabilidad ≥ 0,7'],
+['T','Despliegue en terreno',11,8,'Primer ciclo semestral completo en la base'],
+['M','Marco de prueba y reglas simples',2,2,'Código común para probar candidatos'],
+['M','Cuántos casos: robo en lugar habitado',4,5,'Candidatos probados, ficha y primer pronóstico'],
+['M','Dónde y cuándo + repetición cercana',6,8,'Prioridad semanal y alertas en el panel'],
+['M','Brecha de denuncia',7,5,'Tasa de llegada y desfase por delito'],
+['M','Otros delitos (vehículo, con violencia)',13,5,'Mejor candidato y ficha por delito'],
+['M','Entorno',19,5,'Factores y medidas sugeridas por hexágono'],
+['M','Efecto de medidas',21,6,'Primer informe de efecto'],
+['S','Servicios internos',5,5,'Conteos, series y riesgo con permisos por rol'],
+['S','Panel con resultados',9,6,'Panel con datos agregados en la web provisoria'],
+['S','Geoagente (B y prueba de C)',11,8,'Geoagente funcionando y comparación B frente a C'],
+['S','Migración al servidor municipal',22,4,'Base, servicios y apps en el servidor, con accesos registrados'],
+['G','Protocolo y cribado bibliográfico',0,6,'Método, plantilla de ficha y evidencia por pregunta'],
+['G','Bitácora de observaciones (continua)',0,30,'Registro de observaciones y respuestas',1],
+['G','Expediente de protección de datos',14,4,'Reglas de uso de datos y del agente'],
+['G','Cierre y plan del segundo semestre',27,3,'Balance de modelos y siguientes delitos']];
+const MS=[['Base operativa',4],['Primer pronóstico',9],['Panel con datos',15],['Geoagente en prueba',17],['Modelo de entorno',24],['Producción municipal',26],['Cierre',29.6]];
+const WK=30,pc=w=>(w/WK*100).toFixed(2)+'%';
+const dt=w=>{const d=new Date(2027,0,4);d.setDate(d.getDate()+Math.round(w*7));return d};
+const fmt=w=>dt(w).toLocaleDateString('es-CL',{day:'numeric',month:'short'});
+const on=new Set(Object.keys(F));
+function gantt(){let o='<div class="gr gh"><div class="lb">Tarea</div><div class="tl">';
+ for(let m=0;m<7;m++){const d=new Date(2027,m,1),w=Math.max(0,(d-new Date(2027,0,4))/6048e5),n=d.toLocaleDateString('es-CL',{month:'long'});o+=`<div class="mo" style="left:${pc(w)}"><span class="l">${n}</span><span class="s">${n.slice(0,1).toUpperCase()}</span></div>`}
+ o+='</div></div>';
+ for(const k in F){if(!on.has(k))continue;o+=`<div class="gr grp"><div class="lb" style="color:var(${F[k][1]})">${F[k][0]}</div><div></div></div>`;
+  T.forEach((t,i)=>{if(t[0]!==k)return;o+=`<div class="gr"><div class="lb">${esc(t[1])}</div><div class="tl"><div class="bar${t[5]?' cont':''}" style="--c:var(${F[k][1]});left:${pc(t[2])};width:${pc(t[3])}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(t[1])}"></div></div></div>`})}
+ o+=`<div class="gr"><div class="lb"><b>Hitos</b></div><div class="tl">${MS.map(m=>`<div class="dia" style="left:${pc(m[1])}" title="${esc(m[0])}"></div>`).join('')}</div></div>`;
+ $('#gt').innerHTML=o}
+$('#chips').innerHTML=Object.entries(F).map(([k,f])=>`<button class="chip" aria-pressed="true" data-k="${k}" style="--c:var(${f[1]})"><i></i>${f[0]}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;if(on.has(k)&&on.size>1)on.delete(k);else on.add(k);document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',on.has(c.dataset.k)));gantt()});
+gantt();
+$('#hit').innerHTML=MS.map(m=>`<li><b>${esc(m[0])}</b>${fmt(m[1])}</li>`).join('');
+const tip=$('#tip');let pin=null;
+const tipAt=(el,x,y)=>{const t=T[+el.dataset.i];tip.innerHTML=`<b>${esc(t[1])}</b><br>${fmt(t[2])} al ${fmt(t[2]+t[3]-0.3)}<br>${esc(t[4])}`;tip.style.opacity=1;const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x-r.width/2))+'px';tip.style.top=(y-r.height-10<8?y+24:y-r.height-10)+'px'};
+$('#gt').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('.bar');if(el)tipAt(el,e.clientX,e.clientY);else tip.style.opacity=0});
+$('#gt').addEventListener('pointerleave',()=>{tip.style.opacity=0});
+$('#gt').addEventListener('click',e=>{const el=e.target.closest('.bar');if(!el){tip.style.opacity=0;return}const r=el.getBoundingClientRect();tipAt(el,r.left+r.width/2,r.top)});
+$('#gt').addEventListener('focusin',e=>{const el=e.target.closest('.bar');if(el){const r=el.getBoundingClientRect();tipAt(el,r.left+r.width/2,r.top)}});
+$('#gt').addEventListener('focusout',()=>{tip.style.opacity=0});
+addEventListener('scroll',()=>{tip.style.opacity=0},{passive:true});
+
+/* Costos */
+const clp=v=>'$'+Math.round(v).toLocaleString('es-CL');
+const ids=['iOpt','iFx','iHex','iObs','iHr'];
+try{const v=JSON.parse(localStorage.getItem('proy1405-cost2')||'null');if(v)ids.forEach(i=>{if(v[i]!=null)$('#'+i).value=v[i]})}catch(e){}
+function cost(){const fx=+$('#iFx').value||950,hex=+$('#iHex').value||0,hr=+$('#iHr').value||0,opt=$('#iOpt').value,paid=$('#iObs').value==='1';
+ const pil=140,dep=Math.round(hex*1.75*1.1),cap=64;
+ const R=[['Web provisoria','USD 30 al mes × 7',210*fx],['Modelo de lenguaje por API','USD 60 al mes × 6',360*fx],
+ ['Servidor con GPU (opción C)',opt==='BC'?'Compra única, USD 6.500 referencial':'No incluido',opt==='BC'?6500*fx:0],
+ ['Terreno: piloto',paid?`${pil} h (40 hexágonos × 2 observadores)`:'Equipo propio',paid?pil*hr:0],
+ ['Terreno: despliegue',paid?`${dep} h (${hex} hexágonos)`:'Equipo propio',paid?dep*hr:0],
+ ['Capacitación de observadores',paid?`${cap} h`:'Equipo propio',paid?cap*hr:0],
+ ['Movilización','Combustible referencial',350000],
+ ['Servidor municipal y formulario','Infraestructura y licencias existentes',0]];
+ const tot=R.reduce((a,r)=>a+r[2],0);
+ $('#tCost').innerHTML=R.map(r=>`<tr><td>${esc(r[0])}</td><td class="mut">${esc(r[1])}</td><td class="n">${clp(r[2])}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td></td><td class="n"><b>${clp(tot)}</b></td></tr>`;
+ $('#cTot').textContent=clp(tot);$('#cTotU').textContent='≈ USD '+Math.round(tot/fx).toLocaleString('es-CL');$('#kCost').textContent=clp(tot);
+ const mx=Math.max(...R.map(r=>r[2]),1);
+ $('#cBars').innerHTML=R.filter(r=>r[2]>0).sort((a,b)=>b[2]-a[2]).map(r=>`<div class="br"><div><span>${esc(r[0])}</span><span>${clp(r[2])}</span></div><i style="width:${(r[2]/mx*100).toFixed(1)}%"></i></div>`).join('');
+ try{const v={};ids.forEach(i=>v[i]=$('#'+i).value);localStorage.setItem('proy1405-cost2',JSON.stringify(v))}catch(e){}}
+ids.forEach(i=>$('#'+i).addEventListener('input',cost));cost();
+
+/* Riesgos */
+const RK=[['Vacaciones de febrero','El barrido virtual y los modelos con datos históricos siguen; el piloto queda fijo en marzo'],['Los modelos aprenden dónde se patrulla','Recorridos de patrullaje como control; partir con delitos que se denuncian bien'],['Cambios de formato en Fiscalía','Diccionario de delitos y control de calidad semanal'],['Pocos casos por hexágono','Hexágonos solo como orden de prioridad; cifras por sector y mes'],['Un producto mal leído','Todo sale en borrador con nota de límites hasta revisarse']];
+$('#tRisk').innerHTML=RK.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
