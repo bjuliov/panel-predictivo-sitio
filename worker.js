@@ -3,8 +3,12 @@
 // El ingreso lo resuelve acceso_1405.js, igual que en el portal, el monitor y la biblioteca.
 //
 // Variables y secretos (Cloudflare > Workers > panel-predictivo-sitio > Settings > Variables and Secrets):
-//   USUARIO, CLAVE       secretos del ingreso (los mismos del monitor). Obligatorios.
-//   AUTH_MODO, ACCESS_*  opcionales, ver acceso_1405.js.
+//   Ingreso igual al del portal (ver GUIA_INGRESO.md):
+//   AUTH_MODO            "access" = solo correo institucional con código (Cloudflare Access). "clave" o "ambos" para transición.
+//   ACCESS_EQUIPO        observatorio1405
+//   ACCESS_AUD           etiqueta AUD de la aplicación Access de este Worker
+//   CORREOS_PERMITIDOS   lista cerrada de correos, separados por coma. Segundo control además de la política de Access.
+//   USUARIO, CLAVE       solo si AUTH_MODO es "clave" o "ambos".
 //   ANTHROPIC_API_KEY    opcional. Si existe, el geoagente interpreta los pedidos con Claude;
 //                        si no, usa sus reglas locales (la página funciona igual).
 //   IA_MODELO            opcional. Modelo de Claude (por defecto claude-haiku-5-5).
@@ -17,6 +21,27 @@ const MAX_PEDIDO = 12000;      // caracteres por llamada
 const SISTEMA =
   "Trabajas dentro de la maqueta del panel de riesgo del Observatorio de Seguridad de Lo Barnechea. " +
   "Todas las cifras son ficticias. Analizas lugares y hechos, nunca personas. Responde en español de Chile.";
+
+function correoPermitido(yo, env) {
+  const lista = String(env.CORREOS_PERMITIDOS || "").toLowerCase().split(/[\s,;]+/).filter(Boolean);
+  if (!lista.length || yo.via !== "access") return true;  // sin lista, o ingreso con la clave del equipo
+  return lista.includes(String(yo.email || "").toLowerCase());
+}
+
+function noAutorizado(yo) {
+  const correo = String(yo.email || "").replace(/[<>&"]/g, "");
+  return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Panel predictivo · 1405</title><style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F6F3EE;padding:24px;
+font-family:"Avenir Next LT Pro","Avenir Next",Avenir,"Nunito Sans","Segoe UI",system-ui,sans-serif;color:#2b2d30}
+.t{max-width:440px;background:#fff;border-radius:24px;padding:36px 32px;box-shadow:0 18px 50px rgba(17,20,24,.10)}
+.s{color:#E95E38;font-size:14px;margin:0 0 6px}h1{font-size:23px;margin:0 0 10px}p{color:#6D6E71;line-height:1.55;margin:0 0 14px}
+a{color:#E95E38;font-weight:700}</style></head><body><main class="t"><p class="s">1405 │ Observatorio de Seguridad</p>
+<h1>El panel predictivo es solo para el equipo del Observatorio</h1>
+<p>Ingresaste como <b>${correo}</b>, que no está en la lista de acceso de este sitio.</p>
+<p>Si necesitas entrar, escribe al Observatorio de Seguridad. <a href="/salir">Salir e ingresar con otro correo</a></p>
+</main></body></html>`, { status: 403, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+}
 
 const respJSON = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
@@ -60,6 +85,9 @@ export default {
 
     const yo = await quienEs(request, env);
     if (!yo) return sinIngreso(request, env);
+    if (!correoPermitido(yo, env)) return noAutorizado(yo);
+
+    if (url.pathname === "/api/yo") return respJSON(yo);
 
     if (url.pathname === "/api/ia/estado") return respJSON({ ok: !!env.ANTHROPIC_API_KEY, modelo: env.IA_MODELO || MODELO });
     if (url.pathname === "/api/ia") {
