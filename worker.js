@@ -22,14 +22,20 @@ const SISTEMA =
   "Trabajas dentro de la maqueta del panel de riesgo del Observatorio de Seguridad de Lo Barnechea. " +
   "Todas las cifras son ficticias. Analizas lugares y hechos, nunca personas. Responde en español de Chile.";
 
+const VERSION = "2026-12-15";
+// Toma solo lo que parece un correo: tolera comas, espacios, saltos de línea, comillas o acentos graves pegados.
+const listaCorreos = (env) => String(env.CORREOS_PERMITIDOS || "").toLowerCase().match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/g) || [];
+
 function correoPermitido(yo, env) {
-  // Toma solo lo que parece un correo: tolera comas, espacios, saltos de línea, comillas o acentos graves pegados.
-  const lista = String(env.CORREOS_PERMITIDOS || "").toLowerCase().match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/g) || [];
+  const lista = listaCorreos(env);
   if (!lista.length || yo.via !== "access") return true;  // sin lista, o ingreso con la clave del equipo
   return lista.includes(String(yo.email || "").toLowerCase());
 }
 
-function noAutorizado(yo) {
+function noAutorizado(yo, env) {
+  // Diagnóstico para quien administra: cuántos correos reconoce la variable, enmascarados.
+  const lista = listaCorreos(env).map((c) => c.replace(/^(.)[^@]*(.)@/, "$1***$2@"));
+  const crudo = String(env.CORREOS_PERMITIDOS || "");
   const correo = String(yo.email || "").replace(/[<>&"]/g, "");
   return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Panel predictivo · 1405</title><style>
@@ -41,6 +47,7 @@ a{color:#E95E38;font-weight:700}</style></head><body><main class="t"><p class="s
 <h1>El panel predictivo es solo para el equipo del Observatorio</h1>
 <p>Ingresaste como <b>${correo}</b>, que no está en la lista de acceso de este sitio.</p>
 <p>Si necesitas entrar, escribe al Observatorio de Seguridad. <a href="/salir">Salir e ingresar con otro correo</a></p>
+<details><summary style="cursor:pointer;color:#6D6E71;font-size:13px">Detalle para el administrador</summary><p style="font-size:13px">Versión ${VERSION}. La variable CORREOS_PERMITIDOS tiene ${crudo.length} caracteres y ${lista.length} correos reconocidos: ${lista.join(", ") || "ninguno"}.</p></details>
 </main></body></html>`, { status: 403, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
@@ -86,7 +93,7 @@ export default {
 
     const yo = await quienEs(request, env);
     if (!yo) return sinIngreso(request, env);
-    if (!correoPermitido(yo, env)) return noAutorizado(yo);
+    if (!correoPermitido(yo, env)) return noAutorizado(yo, env);
 
     if (url.pathname === "/api/yo") return respJSON(yo);
 
