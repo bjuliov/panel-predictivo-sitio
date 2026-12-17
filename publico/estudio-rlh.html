@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio de robo en lugar habitado</title>
+<meta name="claude:search" content="Página que explica el estudio de robo en lugar habitado de un observatorio municipal: flujo del estudio paso a paso, escalas de predio, manzana y hexágono, índices de exposición, repetición cercana, terreno de riesgo y vulnerabilidad CPTED, modelos candidatos, carta Gantt con dos opciones de plazo, decisiones, riesgos y fuentes. Diagramas, una ficha CPTED interactiva y un calculador del índice de precisión predictiva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: técnico y claro; cada sección parte con su conclusión.
+   IDEA: el estudio como una cadena de producción de un índice: entra el hecho, sale una decisión que vuelve a medirse.
+   PICTURE: flujo de diez pasos clicable; dibujo de escalas anidadas; Gantt con dos opciones.
+   COLOUR and TYPE: estilo 1405 — blanco, grafito, naranjo de acento, petróleo y burdeo para niveles; Nunito Sans.
+   LAYOUT: una columna de hasta 1100 px; todo se apila bajo 820 px. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#181b1f);--ink:light-dark(#25292E,#eceef0);--mut:light-dark(#5b636b,#a4abb3);--line:light-dark(#e2e4e7,#33383e);--pan:light-dark(#f4f5f6,#22262b);--nar:light-dark(#E65F3C,#f07a58);--pet:light-dark(#176D80,#4fb0c4);--cel:light-dark(#2f8fa3,#6cc3d3);--bur:light-dark(#8e2a3b,#d8788a);--gra:light-dark(#4a5058,#9aa2ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",Avenir,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .45em}h1{font-size:clamp(30px,5vw,46px);font-weight:800}h2{font-size:clamp(24px,3.2vw,32px);font-weight:800}h3{font-size:18px;font-weight:800}
+p{max-width:70ch;margin:0 0 1em}.mut{color:var(--mut)}.sm{font-size:14px}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}.in{max-width:1100px;margin:0 auto}.alt{background:var(--pan)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:800;font-size:14px;border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:640px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:800;font-size:12px;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{border-top:6px solid var(--nar)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.kpi b{display:block;font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.1}.kpi span{font-size:14px;color:var(--mut)}.kpi:first-child b{color:var(--nar)}
+nav.sec{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.sec .scroll{display:flex;gap:2px;max-width:1100px;margin:0 auto;padding:4px max(5vw,16px)}
+nav.sec a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:12px 10px;border-radius:6px}nav.sec a:hover,nav.sec a:focus-visible{background:var(--pan);outline:2px solid var(--nar)}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band top"><div class="in">
+<p class="mut sm">Observatorio de Seguridad Ciudadana · Lo Barnechea · Plan de estudio, diciembre de 2026</p>
+<h1>Robo en lugar habitado: un índice de riesgo por predio, manzana y hexágono, validado contra lo ocurrido</h1>
+<p>El estudio combina cuatro subíndices (exposición, repetición cercana, terreno de riesgo y vulnerabilidad CPTED) y entra al panel solo si, en meses no usados para construirlo, concentra más robos por superficie que repetir lo de las últimas 8 semanas.</p>
+<div class="kpis">
+<div class="kpi"><b>26 mar 2027</b><span>índice en el panel con la opción corta</span></div>
+<div class="kpi"><b>11 jun 2027</b><span>con la opción completa</span></div>
+<div class="kpi"><b>3 escalas</b><span>predio, manzana censal y hexágono de 200 m</span></div>
+<div class="kpi"><b>+5 %</b><span>sobre la regla simple para publicar</span></div>
+</div>
+</div></header>
+
+<nav class="sec" aria-label="Secciones"><div class="scroll">
+<a href="./">← Panel</a><a href="#flujo">Flujo</a><a href="#escalas">Escalas</a><a href="#indices">Índices</a><a href="#cpted">CPTED</a><a href="#modelos">Modelos</a><a href="#plazos">Plazos</a><a href="#decisiones">Decisiones</a><a href="#riesgos">Riesgos</a><a href="#fuentes">Fuentes</a>
+</div></nav>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:20px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s}
+.steps button{width:100%;height:100%;min-height:92px;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;position:relative}
+.steps button::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c,var(--gra));color:#fff;font-weight:800;font-size:13px}
+.steps button b{font-size:15px;line-height:1.25}.steps button span{font-size:13px;color:var(--mut)}
+.steps button:hover,.steps button:focus-visible{border-color:var(--nar);outline:none}.steps button[aria-pressed=true]{border-color:var(--nar);box-shadow:inset 0 -4px 0 var(--nar)}
+.stage{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;font-size:13px;color:var(--mut)}.stage i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.loop{margin-top:12px;padding:10px 14px;border:1.5px dashed var(--gra);border-radius:8px;font-size:15px}
+.det{margin-top:14px;background:var(--pan);border-radius:10px;padding:18px 20px;border-left:5px solid var(--nar);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:6px 28px}
+.det h3{grid-column:1/-1;margin:0}.det p{margin:0}.det ul{margin:0;padding-left:18px;font-size:15px}.det li{margin:3px 0}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.det{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="flujo"><div class="in">
+<h2>El estudio en diez pasos: de la pregunta a la medida evaluada</h2>
+<p class="mut">Toca un paso para ver qué entra, qué hago y qué sale.</p>
+<ol class="steps" id="steps"></ol>
+<div class="stage"><span><i style="background:var(--gra)"></i>Preparación</span><span><i style="background:var(--pet)"></i>Datos y evidencia</span><span><i style="background:var(--cel)"></i>Terreno</span><span><i style="background:var(--nar)"></i>Índices y modelos</span><span><i style="background:var(--bur)"></i>Uso y evaluación</span></div>
+<div class="loop"><b>↺ La vuelta:</b> cada medida aplicada (inspección, luminaria, cámara) se registra con lugar y fecha, se evalúa contra lugares comparables y vuelve a la base del paso 3.</div>
+<div class="det" id="det" aria-live="polite"></div>
+</div></section>
+
+<style>
+.esc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:18px}
+.esc svg{width:100%;height:auto;display:block}
+.esc dl{margin:0;display:grid;gap:14px}.esc dt{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px}.esc dt i{width:14px;height:14px;border-radius:3px;display:inline-block}.esc dd{margin:4px 0 0;font-size:15px;color:var(--mut)}
+@media(max-width:820px){.esc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="escalas"><div class="in">
+<h2>Tres escalas: cada dato se mide donde tiene detalle</h2>
+<p>El ranking de vulnerabilidad se calcula por predio. El contexto socioeconómico se calcula por manzana censal, y la repetición cercana y el terreno de riesgo, por hexágono de 200 m. Las tres escalas se anidan, así que cualquier resultado se puede subir de escala sin perder el dato.</p>
+<div class="esc">
+<figure style="margin:0"><svg viewBox="0 0 520 400" role="img" aria-label="Un hexágono de 200 metros contiene varias manzanas censales, y cada manzana contiene predios">
+<defs><clipPath id="hx"><polygon points="260,20 450,120 450,300 260,390 70,300 70,120"/></clipPath></defs>
+<polygon points="260,20 450,120 450,300 260,390 70,300 70,120" fill="color-mix(in oklab,var(--nar) 10%,transparent)" stroke="var(--nar)" stroke-width="3"/>
+<g clip-path="url(#hx)">
+<g fill="none" stroke="var(--pet)" stroke-width="2.5">
+<rect x="70" y="70" width="140" height="110" rx="6"/><rect x="230" y="70" width="150" height="110" rx="6"/><rect x="400" y="70" width="90" height="110" rx="6"/>
+<rect x="70" y="200" width="140" height="120" rx="6"/><rect x="230" y="200" width="150" height="120" rx="6"/><rect x="400" y="200" width="90" height="120" rx="6"/>
+<rect x="70" y="340" width="140" height="70" rx="6"/><rect x="230" y="340" width="150" height="70" rx="6"/>
+</g>
+<g fill="color-mix(in oklab,var(--gra) 14%,transparent)" stroke="var(--gra)" stroke-width="1">
+<rect x="238" y="208" width="44" height="50"/><rect x="284" y="208" width="44" height="50"/><rect x="330" y="208" width="44" height="50"/>
+<rect x="238" y="262" width="44" height="52"/><rect x="284" y="262" width="44" height="52"/><rect x="330" y="262" width="44" height="52"/>
+</g>
+<rect x="284" y="208" width="44" height="50" fill="var(--bur)" fill-opacity=".7" stroke="var(--bur)" stroke-width="2"/>
+</g>
+<g font-size="15" font-weight="800" fill="var(--ink)" font-family="Nunito Sans,sans-serif">
+<text x="262" y="12" text-anchor="middle">Hexágono de 200 m</text>
+<text x="80" y="160" font-size="13" fill="var(--pet)">Manzana censal</text>
+<line x1="306" y1="232" x2="470" y2="380" stroke="var(--bur)" stroke-width="1.5"/><text x="510" y="394" text-anchor="end" fill="var(--bur)">Predio</text>
+</g></svg></figure>
+<dl>
+<div><dt><i style="background:var(--bur)"></i>Predio u hogar</dt><dd>Ranking de predios vulnerables: atributos del predio de la DOM, robos previos en el mismo predio, robos recientes cercanos y CPTED de su frente.</dd></div>
+<div><dt><i style="background:var(--pet)"></i>Manzana censal</dt><dd>Exposición y contexto del Censo 2024: viviendas, GSE, personas mayores y hogares unipersonales.</dd></div>
+<div><dt><i style="background:var(--nar)"></i>Hexágono de 200 m</dt><dd>Repetición cercana, terreno de riesgo y el mapa del panel. Es la escala que se compara mes a mes.</dd></div>
+</dl></div>
+</div></section>
+
+<style>
+.ix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.ixc{background:var(--bg);border-radius:10px;padding:16px;border-top:5px solid var(--c)}
+.ixc svg{width:100%;height:84px;display:block;margin:4px 0 8px}
+.ixc h3{font-size:16px;margin:0 0 4px}.ixc p{font-size:14px;margin:0 0 6px}.ixc small{display:block;font-size:13px;color:var(--mut)}
+.pai{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:center;background:var(--bg);border-radius:10px;padding:20px}
+.pai .fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pai label{font-size:13px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.pai input{font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--bg);color:var(--ink)}
+.pai input:focus-visible{outline:2px solid var(--nar)}
+.pai .r b{font-size:clamp(36px,6vw,56px);font-weight:800;color:var(--nar);display:block;line-height:1}
+.fx{font-size:18px;font-weight:800;margin:4px 0 10px}.fx sub{font-size:12px}
+@media(max-width:1000px){.ix{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.ix,.pai{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="indices"><div class="in">
+<h2>Cuatro subíndices y uno compuesto, cada uno probado contra la ocurrencia</h2>
+<p>Primero se valida cada subíndice por separado, para saber qué aporta cada parte. Después se combinan de dos formas: con los pesos que sugiere la evidencia y con los pesos que estiman los datos. Se queda la combinación que mejor predice 2026.</p>
+<div class="ix">
+<div class="ixc" style="--c:var(--pet)"><svg viewBox="0 0 200 84" aria-hidden="true"><g fill="var(--pet)">
+<rect x="14" y="44" width="22" height="30" rx="2"/><rect x="44" y="30" width="22" height="44" rx="2"/><rect x="74" y="50" width="22" height="24" rx="2"/><rect x="104" y="20" width="22" height="54" rx="2" opacity=".55"/><rect x="134" y="38" width="22" height="36" rx="2"/><rect x="164" y="56" width="22" height="18" rx="2"/></g><line x1="6" y1="76" x2="194" y2="76" stroke="var(--gra)"/></svg>
+<h3>Exposición (IE)</h3><p>Cuántos objetivos hay y cuánto tiempo quedan solos.</p><small>Viviendas, casas frente a departamentos, viviendas desocupadas, avisos de «Encárganos tu casa».</small></div>
+<div class="ixc" style="--c:var(--nar)"><svg viewBox="0 0 200 84" aria-hidden="true"><circle cx="100" cy="42" r="38" fill="var(--nar)" opacity=".12"/><circle cx="100" cy="42" r="24" fill="var(--nar)" opacity=".2"/><circle cx="100" cy="42" r="11" fill="var(--nar)" opacity=".4"/><circle cx="100" cy="42" r="5" fill="var(--nar)"/><text x="148" y="20" font-size="12" fill="var(--mut)">14–30 días</text><text x="148" y="70" font-size="12" fill="var(--mut)">200–400 m</text></svg>
+<h3>Repetición cercana (IRC)</h3><p>El riesgo que deja un robo reciente a su alrededor.</p><small>Robos de los últimos 14 a 30 días a menos de 200 a 400 m, ponderados por cercanía. La ventana la fija la prueba de Knox.</small></div>
+<div class="ixc" style="--c:var(--gra)"><svg viewBox="0 0 200 84" aria-hidden="true"><path d="M6 64 Q60 30 110 52 T194 22" stroke="var(--gra)" stroke-width="3" fill="none"/><path d="M6 76 H194" stroke="var(--gra)" stroke-width="5"/><path d="M120 76 V20" stroke="var(--gra)" stroke-width="2" stroke-dasharray="4 4"/><circle cx="160" cy="38" r="6" fill="var(--gra)"/></svg>
+<h3>Terreno de riesgo (ITR)</h3><p>Rasgos del lugar que facilitan llegar, actuar y salir.</p><small>Distancia a vías estructurantes y accesos comunales, conectividad, pasajes sin salida, quebradas y borde de cerro, sitios eriazos.</small></div>
+<div class="ixc" style="--c:var(--bur)"><svg viewBox="0 0 200 84" aria-hidden="true"><path d="M30 76 V40 L70 16 L110 40 V76 Z" fill="none" stroke="var(--bur)" stroke-width="3"/><rect x="58" y="52" width="24" height="24" fill="var(--bur)" opacity=".4"/><path d="M120 76 V30 M132 76 V30 M144 76 V30 M156 76 V30 M168 76 V30 M114 36 H174" stroke="var(--bur)" stroke-width="2"/><circle cx="186" cy="18" r="8" fill="var(--nar)" opacity=".6"/></svg>
+<h3>Vulnerabilidad CPTED (IVS)</h3><p>Condiciones observables de la vivienda y de la cuadra.</p><small>Seis dimensiones de la auditoría de terreno, puntuadas de 0 a 2 por tramo y asignadas a los predios del frente.</small></div>
+</div>
+<div class="pai">
+<div><h3>Cómo se decide si un índice sirve</h3>
+<p class="fx">PAI = (n ÷ N) ÷ (a ÷ A)</p>
+<p class="sm">El índice de precisión predictiva (PAI) dice cuántas veces más robos por superficie captura el 5 % de hexágonos con mayor puntaje, frente a elegirlos al azar. Prueba con tus números:</p>
+<div class="fl"><label>n · robos en los hexágonos señalados<input id="pn" type="number" inputmode="numeric" min="0" value="42"></label><label>N · robos totales<input id="pN" type="number" inputmode="numeric" min="1" value="190"></label><label>a · km² señalados<input id="pa" type="number" inputmode="decimal" min="0.01" step="0.01" value="1.3"></label><label>A · km² totales<input id="pA" type="number" inputmode="decimal" min="0.01" step="0.1" value="26"></label></div>
+<p class="sm mut" style="margin-top:8px">Valores de ejemplo, no son datos de la comuna.</p></div>
+<div class="r"><b id="pr">—</b><p id="prt" class="sm"></p></div>
+</div>
+<p class="sm" style="margin-top:14px">Además se mide el área bajo la curva, la correlación de Spearman entre puntaje y tasa observada y, para el ranking de predios, qué porcentaje de los predios robados en 2026 estaba en el 5 % superior del ranking armado con datos hasta 2025.</p>
+</div></section>
+
+<style>
+.cp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+.dim{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.dim b{font-size:16px}.dim small{grid-column:1;font-size:13px;color:var(--mut)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;grid-row:1/3;grid-column:2}
+.seg button{font:inherit;font-weight:800;min-width:44px;min-height:44px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg button:focus-visible{outline:2px solid var(--nar);outline-offset:-2px}
+.cpr{position:sticky;top:76px;background:var(--pan);border-radius:12px;padding:20px}
+.cpr b.v{font-size:clamp(40px,7vw,60px);font-weight:800;line-height:1;display:block}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px 0}.meter i{display:block;height:100%;background:var(--bur);transition:width .2s}
+@media(max-width:820px){.cp{grid-template-columns:minmax(0,1fr)}.cpr{position:static}}
+</style>
+<section class="band" id="cpted"><div class="in">
+<h2>Auditoría CPTED: seis dimensiones que se cuentan, no se suponen</h2>
+<p>Cada tramo de calle se observa desde la vía pública, de día y de noche, con dos observadores. Se puntúa de 0 (protege) a 2 (expone). Un ítem entra al índice solo si los observadores coinciden en 0,7 o más.</p>
+<div class="cp">
+<div id="dims"></div>
+<aside class="cpr" aria-live="polite"><span class="sm mut">Ficha de un tramo de ejemplo</span><b class="v" id="cv">—</b><div class="meter"><i id="cm"></i></div><p id="ct" class="sm"></p><p class="sm mut">Prueba cambiando los puntajes. En el estudio, este valor se asigna a los predios del tramo y se promedia por manzana y hexágono.</p></aside>
+</div>
+</div></section>
+
+<style>
+.mdl td:first-child{font-weight:800}
+</style>
+<section class="band alt" id="modelos"><div class="in">
+<h2>Modelos candidatos: se queda el que mejor predice y mejor se explica</h2>
+<p>Se avanza de lo más simple a lo más complejo. Ninguno puntúa personas: los datos de víctimas y victimarios describen hechos, no generan puntajes individuales.</p>
+<div class="scroll"><table class="stack mdl"><thead><tr><th>Modelo</th><th>Pregunta</th><th>Unidad</th><th>Uso</th></tr></thead><tbody id="tMd"></tbody></table></div>
+<h3 style="margin-top:24px">Clusterización</h3>
+<p class="sm"><b>Tipología de entornos residenciales:</b> perfiles latentes o k-means sobre las seis dimensiones CPTED, la exposición y el terreno. Cada tipo recibe su tasa observada y un paquete de medidas. <b>Series de hechos:</b> DBSCAN espacio-temporal para encontrar rachas de robos cercanos con el mismo modus operandi.</p>
+</div></section>
+
+<style>
+.tg{display:flex;gap:6px;margin:14px 0 18px;flex-wrap:wrap}
+.tg button{font:inherit;font-weight:800;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tg button:focus-visible{outline:2px solid var(--nar);outline-offset:2px}
+.gr{display:grid;grid-template-columns:minmax(120px,250px) minmax(0,1fr);align-items:center;min-height:32px;border-bottom:1px solid var(--line)}
+.gr .lb{font-size:14px;padding:4px 10px 4px 0;line-height:1.25}.gr.ms .lb{color:var(--mut);padding-left:14px}
+#gt{overflow:hidden}.tl{position:relative;height:32px}.gh{border-bottom:2px solid var(--ink);font-size:12px;font-weight:800;color:var(--mut)}
+.mo{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);padding-left:4px;line-height:32px;white-space:nowrap}
+.bar{position:absolute;top:9px;height:14px;border-radius:7px;background:color-mix(in oklab,var(--c) 30%,transparent);border:1.5px solid var(--c)}
+.dia{position:absolute;top:10px;width:12px;height:12px;transform:translateX(-50%) rotate(45deg);background:var(--gra)}.dia.ac{background:var(--nar)}
+.dl{position:absolute;top:8px;font-size:12px;white-space:nowrap;color:var(--mut)}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}.cmp>div{border-left:4px solid var(--line);padding:2px 0 2px 14px}.cmp>div.on{border-color:var(--nar)}
+@media(max-width:640px){.gr{grid-template-columns:minmax(0,1fr);border-bottom:0}.gr .lb{padding:8px 0 2px}.tl{height:24px;border-bottom:1px solid var(--line)}.bar{top:5px}.dia{top:6px}.dl{top:4px}.gh .lb{display:none}.gh .tl{height:28px;border:0}.mo{line-height:28px}.cmp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="plazos"><div class="in">
+<h2>Dos opciones de plazo: el índice en marzo o un estudio completo en junio</h2>
+<p>El plazo no lo fija el cálculo sino tres cosas: el terreno (que no se puede hacer en febrero), el cierre de los datos de 2026 y el trabajo diario del Observatorio. La opción corta sirve como primera fase de la completa.</p>
+<div class="tg" role="group" aria-label="Opción de plazo"><button data-op="c" aria-pressed="false">Corta · 14 semanas</button><button data-op="l" aria-pressed="true">Completa · 26 semanas</button></div>
+<div id="gt"></div>
+<div class="cmp" id="cmp"></div>
+</div></section>
+
+<section class="band alt" id="decisiones"><div class="in">
+<h2>Decisiones que llevo a la jefatura</h2>
+<p>Son las que cambian el alcance, comprometen datos de otras unidades o exponen a vecinos. Las demás las tomo yo y quedan en la bitácora del proyecto.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Decisión</th><th>Propuesta</th><th>Por qué importa</th><th>Cuándo</th></tr></thead><tbody id="tDc"></tbody></table></div>
+</div></section>
+
+<section class="band" id="riesgos"><div class="in">
+<h2>Riesgos y cómo se controlan</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Riesgo</th><th>Qué hago</th></tr></thead><tbody id="tRk"></tbody></table></div>
+<p class="sm" style="margin-top:16px"><b>Marco legal.</b> Mientras rige la Ley 19.628, los datos se usan con un fin específico y solo la información necesaria. El expediente queda preparado para la Ley 21.719, que entra en vigencia el 15 de octubre de 2027.</p>
+</div></section>
+
+<section class="band alt" id="fuentes"><div class="in">
+<h2>Fuentes de partida</h2>
+<p class="sm">La lista completa sale del revisor bibliográfico: búsquedas del RLH por familia (F3, F4, F1/F12/F13 y F2, más SciELO), con un segundo revisor en el 20 % de los títulos.</p>
+<ul class="sm" id="refs" style="padding-left:18px"></ul>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const ST=[
+['gra','Pregunta y protocolo','Seis preguntas y la bitácora','Plan Comunal P1, criterios de la jefatura','Escribo el protocolo, el diccionario de variables y envío los pedidos de datos','Protocolo, bitácora y pedidos enviados'],
+['pet','Revisor bibliográfico','Tabla de evidencia por factor','Web of Science, Scopus y SciELO en el revisor','Búsquedas por familia, cribado con un segundo revisor en el 20 % y extracción de efectos','Qué factores entran, con qué signo y peso inicial'],
+['pet','Base RLH','Un registro por hecho, unido a predios','Cecoco, Carabineros, Fiscalía, predios de la DOM','Fusión de duplicados (200 m, 1 día) y geocodificador interno sobre predios','Base 2019–2026 por predio, manzana y hexágono'],
+['pet','Análisis exploratorio','Concentración, tiempo y repetición','Base RLH, calendario, Censo 2024','Lorenz, Getis-Ord, prueba de Knox, horario aorístico, modus operandi y brecha de denuncia','Informe exploratorio'],
+['cel','Terreno CPTED','Seis dimensiones por tramo','Barrido virtual y visitas de día y de noche','Piloto de 40 hexágonos con dos observadores; confiabilidad de 0,7 o más','Instrumento final e IVS'],
+['nar','Subíndices','IE, IRC, ITR e IVS','Base, red vial, relieve, Censo, auditoría','Calculo cada subíndice y lo pruebo solo contra 2026','Cuatro fichas con su PAI'],
+['nar','Índice compuesto','IRLH y ranking de predios','Subíndices','Pesos de la evidencia frente a pesos de los datos; logística multinivel por predio','IRLH por hexágono y manzana; ranking de predios'],
+['nar','Validación','Supera a la regla simple','Casos de 2026, no usados para construir','PAI, área bajo la curva, Spearman, validación espacial y control por patrullaje','Modelo elegido y su ficha'],
+['bur','Panel','Capas, ranking y entornos','Resultados en el formato común','Mapa con IRLH, ranking con ficha por predio, alerta de repetición, tipología de entornos','Versión del panel con RLH'],
+['bur','Medidas y evaluación','Se mide si funcionó','Inspecciones, luminarias, cámaras','Series interrumpidas o diferencias en diferencias con zona de borde','Informe de efecto por medida']];
+$('#steps').innerHTML=ST.map((s,i)=>`<li><button type="button" data-st="${i}" aria-pressed="false" style="--c:var(--${s[0]})"><b>${esc(s[1])}</b><span>${esc(s[2])}</span></button></li>`).join('');
+const show=i=>{const s=ST[i];document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st==i));$('#det').innerHTML=`<h3>${i+1}. ${esc(s[1])}</h3><p class="sm"><b>Qué hago:</b> ${esc(s[4])}</p><ul><li><b>Entra:</b> ${esc(s[3])}</li><li><b>Sale:</b> ${esc(s[5])}</li></ul>`};
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)show(+b.dataset.st)});show(0);
+
+const paiF=()=>{const n=+$('#pn').value,N=+$('#pN').value,a=+$('#pa').value,A=+$('#pA').value;if(!(N>0&&a>0&&A>0)||n>N||a>A){$('#pr').textContent='—';$('#prt').textContent='Revisa los valores: n no puede superar a N ni a a A.';return}const v=(n/N)/(a/A);$('#pr').textContent=v.toLocaleString('es-CL',{maximumFractionDigits:1});$('#prt').textContent=`El ${(a/A*100).toLocaleString('es-CL',{maximumFractionDigits:1})} % del territorio concentra el ${(n/N*100).toLocaleString('es-CL',{maximumFractionDigits:1})} % de los robos: ${v.toLocaleString('es-CL',{maximumFractionDigits:1})} veces lo esperado al azar.`};
+['#pn','#pN','#pa','#pA'].forEach(i=>$(i).addEventListener('input',paiF));paiF();
+
+const DM=[['Vigilancia natural','Ventanas hacia la calle; cierre transparente o muro ciego de más de 1,8 m; vegetación que tapa la vista',2],['Control de acceso','Condominio cerrado, portón, portería o guardia; accesos por fondo o quebrada',1],['Endurecimiento','Rejas en ventanas, cerco eléctrico, alarma o cámara visibles',1],['Iluminación','Luminarias cada 100 m, luminarias apagadas, luz medida de noche',2],['Mantención y territorialidad','Basura, rayados, sitio abandonado; señales de cuidado',0],['Actividad y guardianes','Personas en la calle por hora; usos que generan presencia',1]];
+const sc=DM.map(d=>d[2]);
+const cp=()=>{$('#dims').innerHTML=DM.map((d,i)=>`<div class="dim"><b>${esc(d[0])}</b><div class="seg" role="group" aria-label="${esc(d[0])}">${[0,1,2].map(v=>`<button data-dm="${i}" data-v="${v}" aria-pressed="${sc[i]==v}" aria-label="${v}">${v}</button>`).join('')}</div><small>${esc(d[1])}</small></div>`).join('');const m=sc.reduce((a,b)=>a+b,0)/sc.length;$('#cv').textContent=m.toLocaleString('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2});$('#cm').style.width=(m/2*100)+'%';const w=DM.map((d,i)=>[d[0],sc[i]]).filter(x=>x[1]==2).map(x=>x[0].toLowerCase());$('#ct').textContent=(m>=1.3?'Tramo expuesto':m>=.7?'Tramo intermedio':'Tramo protegido')+(w.length?`. Dimensiones débiles: ${w.join(', ')}.`:'. Ninguna dimensión débil.')};
+$('#dims').addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(!b)return;sc[+b.dataset.dm]=+b.dataset.v;cp();document.querySelector(`[data-dm="${b.dataset.dm}"][data-v="${b.dataset.v}"]`).focus()});cp();
+
+const MD=[['Reglas simples','¿Qué pasa si repetimos lo ocurrido?','Hexágono × semana','Valla que todo lo demás debe superar'],['Prueba de Knox y alerta','¿Cuánto y por cuánto tiempo sube el riesgo tras un robo?','Pares de hechos','Ventana del IRC y alerta del panel'],['Binomial negativa multinivel','¿Qué factores se asocian a más robos por vivienda?','Hexágono × año, dentro de sector','Explicar y estimar los pesos de los datos'],['Terreno de riesgo (RTM)','¿Qué combinación de capas anticipa el robo?','Celda de 50 a 100 m','Subíndice de terreno'],['Bosque aleatorio o boosting','¿Mejora la predicción al captar interacciones?','Hexágono × mes','Predicción; importancia de factores con SHAP'],['Logística multinivel y supervivencia','¿Qué predios tienen más probabilidad de robo y cuándo se repite?','Predio, dentro de manzana','Ranking de predios vulnerables'],['Distancia al delito','¿Qué tan lejos se desplazan los autores conocidos?','Pares residencia–hecho','Ajustar distancias del terreno de riesgo'],['SARIMA o Poisson con calendario','¿Cuántos robos habrá el próximo mes?','Comuna y sector × mes','Pronóstico mensual'],['Series interrumpidas o diferencias en diferencias','¿Funcionó una medida?','Lugar intervenido frente a comparables','Evaluar medidas']];
+$('#tMd').innerHTML=MD.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const OP={l:{wk:26,t0:'2027-01-04',T:[['Protocolo y pedidos de datos','gra',0,2],['Revisión bibliográfica','pet',0,6],['Base RLH y análisis exploratorio','pet',2,6],['Barrido virtual CPTED','cel',4,4],['Piloto de terreno, 40 hexágonos','cel',8,3],['Subíndices e índice compuesto','nar',6,7],['Despliegue de terreno','cel',11,6],['Modelos y tipología de entornos','nar',13,7],['Integración al panel','bur',17,6],['Informe final y comité','bur',22,4]],M:[['Informe exploratorio',7.6],['Confiabilidad 0,7 o más',10.6],['Índice supera la regla simple',12.6],['Publicación en el panel',22.6,1],['Entrega final',25.6]]},
+c:{wk:14,t0:'2026-12-21',T:[['Protocolo y pedidos de datos','gra',0,1],['Revisión bibliográfica','pet',0,5],['Base RLH y análisis exploratorio','pet',0,5],['Barrido virtual CPTED','cel',3,5],['Subíndices e índice compuesto','nar',5,5],['Piloto de terreno, 40 hexágonos','cel',10,2],['Modelos esenciales y ranking de predios','nar',7,5],['Integración al panel','bur',11,3]],M:[['Informe exploratorio',4.6],['Índice supera la regla simple (ene–oct 2026)',9.6],['Confiabilidad 0,7 o más',11.6],['Publicación en el panel',13.6,1]]}};
+let op='l';
+const dd=(t0,w)=>{const d=new Date(t0+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+Math.round(w*7));return d};
+const fm=d=>d.toLocaleDateString('es-CL',{day:'numeric',month:'short',timeZone:'UTC'});
+const gantt=()=>{const o=OP[op],pc=w=>(w/o.wk*100).toFixed(2)+'%';let h='<div class="gr gh"><div class="lb">Etapa</div><div class="tl">';const s=dd(o.t0,0);for(let m=0;m<8;m++){const d=new Date(Date.UTC(s.getUTCFullYear(),s.getUTCMonth()+m+(s.getUTCDate()>1?1:0),1)),w=(d-s)/6048e5;if(w>=0&&w<o.wk)h+=`<div class="mo" style="left:${pc(w)}">${d.toLocaleDateString('es-CL',{month:'short',timeZone:'UTC'})}</div>`}h+='</div></div>';
+ h+=o.T.map(t=>`<div class="gr"><div class="lb">${esc(t[0])}</div><div class="tl"><div class="bar" style="--c:var(--${t[1]});left:${pc(t[2])};width:${pc(t[3])}" title="${fm(dd(o.t0,t[2]))} al ${fm(dd(o.t0,t[2]+t[3]-.3))}"></div></div></div>`).join('');
+ h+=o.M.map(m=>{const x=m[1]/o.wk,r=x>.62;return`<div class="gr ms"><div class="lb">◆ ${esc(m[0])}</div><div class="tl"><div class="dia${m[2]?' ac':''}" style="left:${pc(m[1])}"></div><span class="dl" style="${r?`right:${((1-x)*100+2).toFixed(2)}%`:`left:calc(${pc(m[1])} + 12px)`}${m[2]?';color:var(--ink);font-weight:800':''}">${fm(dd(o.t0,m[1]))}</span></div></div>`}).join('');
+ $('#gt').innerHTML=h;document.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.op==op));
+ $('#cmp').innerHTML=`<div class="${op=='c'?'on':''}"><h3>Corta · 14 semanas</h3><p class="sm">Desde el 21 de diciembre de 2026. El índice llega el 26 de marzo con el barrido virtual en toda la comuna y el piloto de 40 hexágonos, validado con enero a octubre de 2026. La tipología de entornos y la distancia al delito pasan a una segunda versión. Conviene si el índice hace falta antes de abril.</p></div><div class="${op=='l'?'on':''}"><h3>Completa · 26 semanas</h3><p class="sm">Desde el 4 de enero de 2027. El índice llega el 11 de junio, con despliegue de terreno en los hexágonos residenciales priorizados, los nueve modelos y la validación con todo 2026. Conviene si el índice va a respaldar inversiones en luminarias, cámaras o medidas por sector.</p></div>`};
+document.querySelector('.tg').addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(b){op=b.dataset.op;gantt()}});gantt();
+
+const DC=[['Plazo','Opción corta (14 semanas) como primera fase de la completa (26 semanas)','Cambia cuándo llega el índice y cuánto terreno lo respalda','Antes del 21 de diciembre'],['Escalas de análisis','Predio para el ranking; manzana para GSE y población; hexágono para repetición y terreno','Define qué índices se comparan y con qué denominador','Semana 1'],['Datos de otras unidades','Luminarias, «Encárganos tu casa», inspecciones domiciliarias y recorridos de AMSZO','Sin ellos faltan factores y medidas aplicadas','Semana 2'],['Víctimas y victimarios','Víctimas: repetición y modus operandi. Victimarios: distancia al delito y series. Ningún puntaje por persona','Son datos sensibles y marcan el límite de los modelos','Semana 2'],['Protocolo de terreno','Desde la vía pública, sin fotos de personas ni patentes, con dos observadores','Toca la vida privada de los vecinos','Semana 8'],['Criterio de publicación','Supera por 5 % a la regla simple; ficha y nota de límites','Evita publicar un índice que no predice','Semana 18'],['Uso fuera del Observatorio','Solo agregados por sector o manzana; el ranking de predios queda en el panel','Evita estigmatizar sectores y exponer hogares','Semana 22']];
+$('#tDc').innerHTML=DC.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+const RK=[['Pocos casos por predio o hexágono','Probabilidades suavizadas por manzana; mapas con tasas suavizadas y orden de prioridad'],['El registro depende de quién llama y dónde se patrulla','Control por recorridos y por fuente; contraste con Fiscalía y la ENUSC'],['Sesgo de denuncia por sector','Medir la brecha entre hecho y denuncia antes de comparar sectores'],['Desplazamiento a la cuadra vecina','Las evaluaciones incluyen una zona de borde'],['Datos de víctimas y victimarios en el panel','Ingreso solo por la lista de correos del Observatorio; exportaciones agregadas'],['Ranking de predios mal leído','Ficha por predio con factores y medidas; no se entrega a terceros'],['Terreno y vida privada','Solo desde la vía pública, credencial visible, sin fotos de personas ni interiores']];
+$('#tRk').innerHTML=RK.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+const RF=[['Townsley, Homel y Chaseling (2003). Infectious burglaries: a test of the near repeat hypothesis.','https://krimdok.uni-tuebingen.de/Record/1640119892'],['Tseloni y otros (2017). Domestic burglary drop and the security hypothesis.','https://pmc.ncbi.nlm.nih.gov/articles/PMC7089640'],['Johnson y Bowers (2010). Permeability and burglary risk: are cul-de-sacs safer?','https://www.doi.org/10.1007/S10940-009-9084-8'],['Caplan, Kennedy y Miller (2011). Risk terrain modeling.','https://ojp.gov/node/1255556'],['Sampson y Raudenbush (1999). Systematic social observation of public spaces.','https://dash.harvard.edu/handle/1/3226951'],['Cozens, Saville y Hillier (2005). CPTED: a review and modern bibliography.','https://www.emerald.com/insight/content/doi/10.1108/02637470510631483/full/html'],['Chainey y otros. Repeat and near repeat patterns and crime prevention.','https://discovery.ucl.ac.uk/id/eprint/10050814/1/Chainey_Examining%20the%20extent%20to%20which%20repeat%20and%20near%20repeat%20patterns%20can%20prevent%20crime_AAM.pdf']];
+$('#refs').innerHTML=RF.map(r=>`<li style="margin:6px 0"><a href="${esc(r[1])}" style="color:var(--pet)">${esc(r[0])}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
