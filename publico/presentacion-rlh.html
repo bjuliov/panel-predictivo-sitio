@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presentación estudio RLH</title>
+<meta name="claude:search" content="Presentación del plan de estudio y predicción del robo en lugar habitado de un observatorio municipal de seguridad. Se recorre por secciones como diapositivas, con mapa de hexágonos ilustrativo, subíndices, auditoría CPTED, modelos, método temporal, validación, carta Gantt con dos opciones de plazo y riesgos. Estilo editorial sobrio, blanco con rojo y azul pizarra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mut:light-dark(#55606a,#9fb0ba);--red:light-dark(#e3120b,#ff4a3d);--sl:light-dark(#2e6f8e,#6fb1d0);--pan:light-dark(#e3ecf0,#18252c);--rule:light-dark(#cfd8dd,#2a3a43);--deep:light-dark(#163746,#0a1215);--r1:light-dark(#fbe3e1,#3a1c1b);--r2:light-dark(#f6b3ad,#6a2723);--r3:light-dark(#ee7a70,#a8342c);--r4:light-dark(#e3120b,#e3463b);--r5:light-dark(#9c0b06,#ff8a80);--hx0:light-dark(#f1f4f6,#1b282f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(28px,3.6vw,42px);max-width:22ch}h3{font-size:21px}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));scroll-snap-align:start}
+.in{max-width:1240px;margin:0 auto}
+.pan{background:var(--pan)}
+.dk{background:var(--deep);color:#eef3f5}.dk .mut,.dk .lead{color:#b8cad3}.dk .k{color:#fff}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:62ch}
+.kick{font-size:14px;font-weight:600;color:var(--red);margin-bottom:10px}
+.dk .kick{color:#ff8a80}
+/* barra */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.hb{display:flex;align-items:center;gap:14px;padding:0 max(5vw,16px);height:52px}
+.tab{background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:6px 10px;flex:none}
+.hb b{font-size:14px;flex:none}
+.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.scroll a{flex:none;color:var(--mut);text-decoration:none;font-size:13.5px;padding:8px 9px;border-radius:4px}
+.scroll a.on{color:var(--ink);background:var(--pan);font-weight:600}
+.pg{height:3px;background:var(--red);width:0;transition:width .2s}
+/* portada */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.map svg{width:100%;height:auto;display:block}
+.map .cap{font-size:13px;color:var(--mut);margin-top:6px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:28px}
+.kp div{padding:14px 12px 4px 0}
+.k{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,3.4vw,44px);font-weight:700;line-height:1;color:var(--ink)}
+.kp span{display:block;font-size:13.5px;color:var(--mut);margin-top:6px}
+.conc{border-left:4px solid var(--red);padding:4px 0 4px 16px;margin:20px 0 0;font-size:17px}
+/* rejillas */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cell{border-top:1px solid var(--rule);padding-top:14px}
+.cell h3{margin-bottom:6px}
+.num{font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:700;color:var(--red);line-height:1}
+.ql{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:24px}
+.ql div{border-top:1px solid var(--rule);padding:14px 0}
+.ql b{display:block;font-size:17px;margin:6px 0 4px}
+/* decisiones */
+.dec{display:grid;gap:0;margin-top:24px}
+.dr{display:grid;grid-template-columns:110px minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.2fr);gap:18px;padding:14px 0;border-top:1px solid var(--rule);align-items:start}
+.dr .w{font-weight:700;color:var(--red);font-size:14px}
+.dr b{font-size:16px}
+.dr.hd{font-size:13px;color:var(--mut);border-top:2px solid var(--ink);padding:8px 0}
+/* tablas */
+.tw{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+.dk th{color:#b8cad3;border-color:#eef3f5}.dk td{border-color:#2f4c59}
+/* escalas */
+.esc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.esc svg{width:100%;height:auto;max-height:170px;display:block;margin-bottom:12px}
+/* subíndices */
+.idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 40px minmax(0,1.1fr);gap:14px;align-items:stretch;margin-top:28px}
+.sb{background:var(--bg);padding:18px 16px;border-top:4px solid var(--c)}
+.sb .ab{font-family:"Source Serif 4",Georgia,serif;font-size:28px;font-weight:700;color:var(--c)}
+.sb b{display:block;margin:4px 0 6px}
+.sb p{font-size:14px;color:var(--mut);margin:0}
+.ar{display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--mut)}
+.cmp{background:var(--ink);color:var(--bg);padding:18px 16px}
+.cmp .ab{font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:700;color:var(--red)}
+.cmp p{font-size:14px;margin:6px 0 0;opacity:.85}
+/* CPTED */
+.cp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;margin-top:26px}
+.cp div{border-top:1px solid #2f4c59;padding-top:12px}
+.cp b{font-size:17px}
+.sc{display:flex;gap:4px;margin:10px 0}
+.sc i{flex:1;height:8px;background:#2f4c59}.sc i.f{background:#ff8a80}
+.cp p{font-size:14px;color:#b8cad3;margin:0}
+/* revisor */
+.rv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:22px;counter-reset:s}
+.rv div{padding:14px 16px 14px 0;border-top:3px solid var(--sl);position:relative}
+.rv div+div{padding-left:16px}
+.rv .w{font-size:13px;font-weight:600;color:var(--sl)}
+.rv b{display:block;margin:4px 0}
+.rv p{font-size:14px;color:var(--mut);margin:0}
+/* modelos */
+.ld{margin-top:24px;display:grid;gap:8px}
+.lr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+.lr .bar{height:10px;background:var(--pan);position:relative}
+.lr .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--sl);width:var(--w);animation:gr 1s ease-out both}
+.lr b{font-size:15.5px}.lr span{font-size:14px;color:var(--mut)}
+.lr .u{font-size:13px;color:var(--mut)}
+@keyframes gr{from{width:0}}
+/* temporal */
+.tz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:28px}
+.tz div{padding:16px 16px 0 0}
+.tz div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.tz .lv{height:8px;margin-bottom:14px;background:var(--sl);opacity:var(--o)}
+.tz b{display:block;font-size:17px}
+.tz .q{font-size:14.5px;margin:6px 0}
+.tz .t{font-size:13.5px;color:var(--mut)}
+.ao{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
+.hr{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;align-items:end;height:120px}
+.hr i{background:var(--sl);height:var(--h);display:block}
+.hr i.x{background:var(--red)}
+.hx{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:4px}
+/* validación */
+.pai{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,3vw,34px);display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}
+.fr{display:inline-grid;text-align:center}.fr span:first-child{border-bottom:2px solid currentColor;padding:0 6px}
+.vs{margin-top:20px;display:grid;gap:12px;max-width:560px}
+.vb{display:grid;grid-template-columns:150px minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:14.5px}
+.vb .t{height:22px;background:var(--pan)}.vb .t i{display:block;height:100%;background:var(--c);width:var(--w);animation:gr 1.2s ease-out both}
+.vb b{text-align:right}
+/* panel */
+.vw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.vw div{background:var(--bg);padding:16px}
+.vw b{display:block;font-size:16px;margin-bottom:4px}
+.vw p{font-size:14px;color:var(--mut);margin:0 0 8px}
+.tg{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:3px;background:var(--c);color:#fff}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px;font-size:14.5px}
+.fl span{background:var(--bg);border:1px solid var(--rule);padding:8px 12px}
+.fl em{font-style:normal;color:var(--mut)}
+/* gantt */
+.gs{display:grid;gap:36px;margin-top:22px}
+.gt h3{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline}
+.gt h3 small{font:500 14px Inter,sans-serif;color:var(--mut)}
+.gr{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:14px;align-items:center;min-height:30px;font-size:14px}
+.tl{position:relative;height:30px;border-left:1px solid var(--rule)}
+.tl .b{position:absolute;top:7px;height:16px;background:var(--c);border-radius:2px;transform-origin:left;animation:gx .9s ease-out both}
+.tl .m{position:absolute;top:8px;width:13px;height:13px;background:var(--ink);transform:translateX(-50%) rotate(45deg)}
+.tl .m.ac{background:var(--red)}
+.gh .tl{height:22px}.gh .mo{position:absolute;top:0;font-size:12.5px;color:var(--mut);border-left:1px solid var(--rule);padding-left:4px;height:22px;text-transform:capitalize}
+.gr.ms{color:var(--mut)}
+@keyframes gx{from{transform:scaleX(0)}}
+.lgd{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--mut);margin-top:16px}
+.lgd i{display:inline-block;width:14px;height:10px;background:var(--c);margin-right:6px;vertical-align:middle}
+.rec{margin-top:26px;background:var(--bg);border-left:4px solid var(--red);padding:16px 18px;max-width:880px}
+/* riesgos */
+.rk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;margin-top:24px}
+.rk div{border-top:1px solid var(--rule);padding-top:12px}
+.rk b{font-size:16px;display:block}
+.rk .e{font-size:13.5px;color:var(--red);margin:4px 0}
+.rk p{font-size:14px;color:var(--mut);margin:0}
+.rule{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(22px,2.6vw,30px);max-width:34ch;line-height:1.2;margin:8px 0 0}
+/* cierre */
+.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:26px}
+.nx div{border-top:2px solid #ff8a80;padding-top:12px}
+.nx .w{font-size:13px;color:#ff8a80;font-weight:600}
+.nx b{display:block;font-size:17px;margin:4px 0}
+.nx p{font-size:14px;color:#b8cad3;margin:0}
+ol.rf{padding-left:20px;font-size:14px;color:#b8cad3;margin-top:28px;columns:2;column-gap:32px}ol.rf li{margin:0 0 8px;break-inside:avoid}
+footer{font-size:13px;color:#8aa0ab;margin-top:36px;border-top:1px solid #2f4c59;padding-top:14px}
+/* navegación */
+.nv{position:fixed;right:max(16px,2vw);bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);padding:4px;border-radius:30px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.nv button{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:20px;cursor:pointer}
+.nv button:hover{background:rgba(127,127,127,.25)}
+.nv button:focus-visible,.scroll a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.nv span{font-size:13px;font-variant-numeric:tabular-nums;min-width:46px;text-align:center}
+.hxg path{animation:fi .6s ease-out both}
+@keyframes fi{from{opacity:0}}
+@media(min-width:1000px) and (min-height:700px){html{scroll-snap-type:y proximity}}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.idx{grid-template-columns:repeat(2,minmax(0,1fr))}.idx .ar{display:none}.cmp{grid-column:1/-1}.vw{grid-template-columns:repeat(2,minmax(0,1fr))}.tz{grid-template-columns:repeat(2,minmax(0,1fr))}.tz div{border-left:0!important;padding-left:0!important;border-top:1px solid var(--rule)}.rv{grid-template-columns:repeat(2,minmax(0,1fr))}.rv div+div{padding-left:0}.rv div{padding-right:16px}.ao{grid-template-columns:1fr}}
+@media(max-width:700px){.nv{display:none}.g2,.g3,.ql,.esc,.cp,.rk,.nx{grid-template-columns:1fr}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.dr{grid-template-columns:1fr;gap:4px}.dr.hd{display:none}.lr{grid-template-columns:1fr;gap:6px}.gr{grid-template-columns:minmax(0,120px) minmax(0,1fr);font-size:12.5px}.hb b{display:none}ol.rf{columns:1}.vb{grid-template-columns:110px minmax(0,1fr) 44px}.tz,.rv,.vw{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{header,.nv{display:none}.band{break-inside:avoid}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<div class="hb"><span class="tab">1405</span><b>Estudio RLH 2027</b><nav class="scroll" id="nav"></nav><a href="./" style="flex:none;font-size:14px;font-weight:600;color:inherit;text-decoration:none;padding:8px">← Panel</a></div>
+<div class="pg" id="pg"></div>
+</header>
+
+<section class="band" id="s-inicio" data-t="Inicio">
+<div class="in hero">
+<div>
+<div class="kick">Observatorio de Seguridad Ciudadana · Plan de estudio · diciembre de 2026</div>
+<h1>Un índice de riesgo de robo en lugar habitado, probado antes de publicarse</h1>
+<p class="lead">Combina exposición, repetición cercana, terreno de riesgo y condiciones CPTED medidas en terreno, a tres escalas: predio, manzana censal y hexágono de 200 m.</p>
+<p class="conc"><b>Propuesta:</b> partir con la opción corta de 14 semanas, con el índice en el panel el 26 de marzo de 2027, y completarla hasta julio. Siete decisiones van a la jefatura.</p>
+<div class="kp">
+<div><div class="k">3</div><span>escalas de análisis</span></div>
+<div><div class="k">4</div><span>subíndices y un índice compuesto</span></div>
+<div><div class="k">14 · 26</div><span>semanas, opción corta o completa</span></div>
+<div><div class="k">+5 %</div><span>mejor que la regla simple para publicar</span></div>
+</div>
+</div>
+<figure class="map" style="margin:0">
+<svg id="hmap" viewBox="0 0 12 8.8" role="img" aria-label="Mapa ilustrativo de Lo Barnechea dividido en hexágonos de 200 metros"></svg>
+<figcaption class="cap">Lo Barnechea en 467 hexágonos de 200 m y 15 sectores PLADECO. Puntajes ficticios, solo para ilustrar cómo se verá el índice.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band pan" id="s-pregunta" data-t="Pregunta">
+<div class="in">
+<div class="kick">Pregunta central</div>
+<h2>Qué combinación de factores anticipa el robo mejor que repetir lo ya ocurrido</h2>
+<p class="lead">Dónde, cuándo y bajo qué condiciones del entorno ocurre el RLH en Lo Barnechea. Se mide el RLH registrado, consumado y frustrado, como tasa por cada 1.000 viviendas para no confundir más casas con más riesgo.</p>
+<div class="ql" id="qs"></div>
+<div class="g2" style="margin-top:30px">
+<div class="cell"><h3>Dentro</h3><p class="sm">RLH 2019–2026 en toda la comuna, a escala de predio, manzana y hexágono. Datos de víctimas y victimarios para uso interno del Observatorio. El robo en lugar no habitado, solo para comparar.</p></div>
+<div class="cell"><h3>Fuera</h3><p class="sm">Puntajes de riesgo para personas, víctimas o victimarios. Farellones, salvo que el análisis exploratorio muestre casos suficientes.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="s-decisiones" data-t="Decisiones">
+<div class="in">
+<div class="kick">Para la jefatura</div>
+<h2>Siete decisiones cambian el alcance o exponen a vecinos</h2>
+<p class="lead">Las demás las tomo yo y quedan en la bitácora del proyecto. Diseño, análisis, modelos, terreno e integración quedan a mi cargo; al equipo pido datos, una segunda lectura bibliográfica y un segundo observador.</p>
+<div class="dec" id="dec"><div class="dr hd"><span>Cuándo</span><span>Decisión</span><span>Propuesta</span><span>Por qué importa</span></div></div>
+</div>
+</section>
+
+<section class="band pan" id="s-datos" data-t="Datos">
+<div class="in">
+<div class="kick">Bases y análisis exploratorio</div>
+<h2>Las bases actuales bastan para explorar; el índice de entorno necesita cuatro capas más</h2>
+<div class="tw"><table class="stack"><thead><tr><th>Base</th><th>Qué aporta al RLH</th><th>Limitación</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="g2" style="margin-top:34px">
+<div><h3>Capas que hay que pedir</h3><div id="cap"></div></div>
+<div><h3>Análisis exploratorio, semanas 3 a 8</h3><div id="eda"></div></div>
+</div>
+<p class="sm mut" style="margin-top:20px">Los domicilios de víctimas e imputados se usan para la repetición en el mismo predio, el modus operandi y la distancia al delito. Nunca para puntuar personas.</p>
+</div>
+</section>
+
+<section class="band" id="s-escalas" data-t="Escalas">
+<div class="in">
+<div class="kick">Unidad de análisis</div>
+<h2>Cada factor se mide a la escala más fina que permite su dato</h2>
+<div class="esc" id="esc"></div>
+</div>
+</section>
+
+<section class="band pan" id="s-indice" data-t="Índice">
+<div class="in">
+<div class="kick">Determinantes e índices</div>
+<h2>Cuatro subíndices se validan solos antes de combinarse</h2>
+<p class="lead">El índice compuesto se arma de dos formas, con pesos de la evidencia y con pesos estimados de los datos 2019–2025, y queda la que mejor predice 2026.</p>
+<div class="idx" id="idx"></div>
+</div>
+</section>
+
+<section class="band dk" id="s-cpted" data-t="CPTED">
+<div class="in">
+<div class="kick">Auditoría CPTED cuantificable</div>
+<h2>Seis dimensiones, puntuadas de 0 a 2 por tramo de calle</h2>
+<p class="lead">El puntaje se asigna a los predios del tramo y se promedia por manzana y hexágono. Solo se observa desde la vía pública, con dos observadores; el ítem que no alcance un acuerdo de 0,7 se corrige o sale.</p>
+<div class="cp" id="cp"></div>
+</div>
+</section>
+
+<section class="band" id="s-evidencia" data-t="Evidencia">
+<div class="in">
+<div class="kick">Base científica</div>
+<h2>Un factor entra al índice solo si tiene un estudio que lo respalde y una forma de medirlo aquí</h2>
+<div class="tw"><table class="stack"><thead><tr><th>Línea de evidencia</th><th>Qué sostiene</th><th>Cómo se mide en la comuna</th></tr></thead><tbody id="ev"></tbody></table></div>
+<h3 style="margin-top:36px">El revisor bibliográfico como herramienta</h3>
+<p class="sm mut">Ya tiene Web of Science, Scopus y SciELO, cribado por dos revisores y once familias de modelos.</p>
+<div class="rv" id="rv"></div>
+</div>
+</section>
+
+<section class="band pan" id="s-modelos" data-t="Modelos">
+<div class="in">
+<div class="kick">Modelos y clusterización</div>
+<h2>Se avanza de lo simple a lo complejo y queda el que predice y se explica mejor</h2>
+<p class="lead">Los métodos son candidatos. La barra indica la complejidad relativa de cada uno; las reglas simples son la valla que todos deben superar.</p>
+<div class="ld" id="ld"></div>
+<div class="g2" style="margin-top:30px">
+<div class="cell"><h3>Tipología de entornos</h3><p class="sm">Perfiles latentes o k-means sobre las seis dimensiones CPTED, la exposición y el terreno. Cada tipo, como «condominio cerrado de precordillera» o «casa aislada con muro ciego», recibe su tasa observada y un paquete de medidas.</p></div>
+<div class="cell"><h3>Series de hechos</h3><p class="sm">DBSCAN espacio-temporal para encontrar rachas: varios robos cercanos en pocos días con el mismo modus operandi.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="s-tiempo" data-t="Tiempo">
+<div class="in">
+<div class="kick">Método temporal</div>
+<h2>El tiempo se lee por escalas, de los años a los días después de un robo</h2>
+<p class="lead">Siempre con la fecha y hora del hecho, no las del registro. Con pocos casos se agrega antes de interpretar: meses en vez de semanas y sectores en vez de hexágonos.</p>
+<div class="tz" id="tz"></div>
+<div class="ao">
+<div><h3>Hora incierta: análisis aorístico</h3><p class="sm mut">Si la víctima solo sabe que el robo ocurrió entre las 9 y las 19 h, el caso reparte su peso entre esas diez horas en vez de quedar en la hora del aviso. El gráfico muestra la forma esperada con datos ficticios: el pico rojo cae en horas de ausencia, no de llamada.</p></div>
+<div><div class="hr" id="hr" role="img" aria-label="Distribución horaria ficticia de robos repartidos con el método aorístico"></div><div class="hx"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="band pan" id="s-validacion" data-t="Validación">
+<div class="in g2" style="align-items:center">
+<div>
+<div class="kick">Validación contra la ocurrencia</div>
+<h2>Se publica solo si concentra más casos que la regla de las últimas 8 semanas</h2>
+<div class="pai"><span>PAI =</span><span class="fr"><span>n / N</span><span>a / A</span></span></div>
+<p class="sm">n son los casos dentro de los hexágonos señalados, N el total de casos, a la superficie señalada y A la superficie total. Se completa con el área bajo la curva y la correlación de Spearman, y el ranking de predios se mide por el porcentaje de predios robados en 2026 que estaba en su 5 % superior.</p>
+</div>
+<div>
+<h3>Cómo se ve la comparación</h3>
+<p class="sm mut">Ejemplo con cifras ficticias, en el 5 % de hexágonos de mayor puntaje.</p>
+<div class="vs" id="vs"></div>
+<div class="tw"><table><thead><tr><th>Regla</th><th>Cómo se aplica</th></tr></thead><tbody id="vr"></tbody></table></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="s-panel" data-t="Panel">
+<div class="in">
+<div class="kick">Integración al panel predictivo</div>
+<h2>Los resultados entran a las vistas que ya existen, con su etiqueta de evidencia</h2>
+<p class="lead">El panel lo usa el equipo del Observatorio con ingreso por correo autorizado y código. Lo que sale hacia otras unidades o vecinos va solo agregado por sector o manzana.</p>
+<div class="vw pan" id="vw" style="padding:16px"></div>
+<div class="fl"><span>Scripts R y Python</span><em>→</em><span>JSON por modelo en resultados</span><em>→</em><span>construir_sitio.py</span><em>→</em><span>publicar_sitio.bat</span><em>→</em><span>Cloudflare publica</span></div>
+</div>
+</section>
+
+<section class="band pan" id="s-plazos" data-t="Plazos">
+<div class="in">
+<div class="kick">Plan de trabajo</div>
+<h2>El plazo lo fijan el terreno y el cierre de 2026, no el cálculo</h2>
+<div class="gs" id="gs"></div>
+<div class="lgd" id="lgd"></div>
+<div class="tw"><table class="stack"><thead><tr><th>Aspecto</th><th>Corta, 14 semanas</th><th>Completa, 26 semanas</th></tr></thead><tbody id="op"></tbody></table></div>
+<div class="rec"><b>Recomendación.</b> Partir con la opción corta como primera fase de la completa. El ranking de predios y el índice por hexágono llegan en marzo; el despliegue de terreno, la tipología y la validación con el año completo los mejoran hasta julio. La decisión es de la jefatura.</div>
+</div>
+</section>
+
+<section class="band" id="s-riesgos" data-t="Riesgos">
+<div class="in">
+<div class="kick">Riesgos, ética y protección de datos</div>
+<p class="rule">Los índices puntúan lugares —predios, manzanas y hexágonos—, nunca personas.</p>
+<div class="rk" id="rk"></div>
+<p class="sm mut" style="margin-top:24px">Mientras rige la Ley 19.628, los datos se usan con un fin específico y la mínima información necesaria. El expediente queda listo para la Ley 21.719, vigente desde el 15 de octubre de 2027.</p>
+</div>
+</section>
+
+<section class="band dk" id="s-cierre" data-t="Cierre">
+<div class="in">
+<div class="kick">Próximos pasos</div>
+<h2>Con el visto bueno al plazo, el trabajo parte el 21 de diciembre</h2>
+<div class="nx" id="nx"></div>
+<ol class="rf" id="rf"></ol>
+<footer>Observatorio de Seguridad Ciudadana · Municipalidad de Lo Barnechea · Plan de estudio RLH, versión del 18 de diciembre de 2026. Mapas, curvas y cifras de ejemplo son ficticios.</footer>
+</div>
+</section>
+
+<div class="nv" aria-label="Navegación de la presentación"><button id="pv" aria-label="Sección anterior">‹</button><span id="ct">1 / 15</span><button id="nxb" aria-label="Sección siguiente">›</button></div>
+
+<script>
+{
+const G={"side":0.2,"out":"M3.293 8.09L2.968 7.805L2.801 7.533L2.408 7.102L2.55 6.597L2.501 6.459L2.607 6.374L2.507 6.188L2.519 6.034L2.344 5.904L2.208 5.887L1.885 6.019L1.837 5.945L1.886 5.897L1.866 5.515L1.722 5.394L1.425 5.379L1.088 5.514L0.992 5.599L0.919 5.53L0.777 5.518L0.771 5.32L0.691 5.225L0.625 5.219L0.798 5.141L1.033 5.208L1.131 5.147L1.13 5.105L1.038 5.087L0.95 4.987L0.947 4.87L1.089 4.903L1.157 4.835L1.016 4.654L1.032 4.452L1.003 4.345L0.889 4.243L0.896 4.173L1.314 4.183L1.396 4.251L1.488 4.25L1.564 4.139L1.863 3.968L1.853 3.773L1.955 3.688L2.011 3.545L1.954 3.403L1.703 3.263L1.485 3.43L1.549 3.068L1.417 2.934L1.248 2.927L1.1 3.206L0.986 3.214L0.812 3.14L0.691 3.171L0.67 3.091L0.586 3.088L0.694 2.9L0.607 2.824L0.583 2.726L0.674 2.468L0.452 2.285L0.228 2.253L0.227 2.051L0.284 2.045L0.289 1.983L0.155 1.921L0.16 1.855L0.208 1.911L0.291 1.737L0.518 1.898L0.855 1.876L1.154 1.739L1.059 2.005L1.288 2.177L1.467 2.197L1.503 2.372L1.763 2.516L1.968 2.419L2.158 2.423L2.06 2.259L2.08 2.128L2.034 2.069L1.928 2.062L1.978 1.988L1.899 1.928L1.974 1.914L2.078 1.778L2.103 1.853L2.387 1.784L2.389 1.677L2.325 1.577L2.454 1.611L2.484 1.556L2.412 1.221L2.593 1.483L2.72 1.561L2.792 1.5L2.746 1.463L2.753 1.257L2.969 1.066L2.97 0.97L2.81 0.839L2.501 -0.889L2.357 -2.255L2.897 -3.513L4.406 -3.478L5.161 -2.471L3.959 -0.782L3.795 0.405L3.6 1.062L3.635 1.202L3.791 1.251L3.839 1.423L3.932 1.363L3.912 1.434L3.973 1.538L4.045 2.032L4.231 1.901L4.233 2.046L4.338 2.078L4.432 2.006L4.423 2.136L4.532 2.156L4.619 2.112L4.557 2.201L4.797 2.528L4.78 2.657L4.839 2.736L5.115 2.896L5.213 2.812L5.437 2.762L5.554 2.588L5.562 2.653L5.686 2.778L6.019 2.954L6.06 2.915L6.055 2.749L6.122 2.93L6.218 2.791L6.236 2.792L6.194 3.036L6.305 3.15L6.388 3.423L6.46 3.38L6.443 3.65L6.402 3.741L6.354 3.851L6.336 3.96L6.352 4.102L6.308 4.288L6.353 4.101L6.355 3.85L6.443 3.649L6.461 3.373L6.687 3.089L6.849 2.734L6.821 2.933L6.975 2.984L7.107 2.954L7.063 3.032L7.14 3.082L7.116 3.16L7.149 3.195L7.083 3.237L7.081 3.349L7.243 3.515L7.218 3.63L7.259 3.646L7.325 3.578L7.354 3.643L7.456 3.666L7.354 3.77L7.364 3.956L7.409 4.067L7.501 4.107L7.483 4.255L7.6 4.368L7.644 4.367L7.663 4.238L7.602 4.148L7.663 4.153L7.771 3.951L7.804 3.994L7.761 4.199L7.792 4.25L7.907 4.266L7.805 4.342L7.879 4.571L8.04 4.496L8.198 4.316L8.549 4.215L8.503 4.322L8.585 4.132L8.647 3.902L8.749 3.697L8.744 3.507L8.826 3.256L8.98 3.102L9.154 3.108L9.354 3.297L9.676 3.4L9.948 3.692L10.153 3.769L10.358 3.717L10.548 3.364L11.034 2.944L11.28 2.857L11.444 2.954L11.552 3.138L11.557 3.415L11.419 3.886L10.978 4.424L11.244 4.742L11.168 4.968L11.301 5.152L11.598 5.378L11.608 5.608L11.557 5.741L11.393 5.864L10.712 5.91L10.348 6.136L9.897 6.52L9.784 6.638L9.748 6.722L9.929 6.659L9.898 6.733L10.02 6.838L10.111 6.764L10.055 7.011L10.236 7.212L10.433 7.228L10.485 7.315L10.596 7.327L10.509 7.735L10.638 7.853L10.973 7.83L11.152 7.887L11.362 7.869L11.602 7.752L11.826 7.76L12.948 7.089L14.011 7.029L15.015 7.254L17.457 6.969L18.146 6.475L18.97 5.292L19.88 4.762L19.869 5.027L19.89 5.33L20.327 6.729L19.709 7.571L18.811 8.077L17.954 8.47L16.915 9.158L15.904 9.285L14.471 8.639L13.446 8.849L13.675 8.381L13.382 8.166L13.175 8.21L13.105 8.139L13.023 8.254L12.641 8.356L12.314 8.251L11.934 8.292L11.924 8.253L11.628 8.178L11.564 8.243L11.411 8.135L11.301 8.13L11.233 8.171L11.219 8.43L11.109 8.466L11.142 8.395L11.099 8.24L11.032 8.155L10.887 8.152L10.551 8.23L10.348 8.371L10.3 8.483L10.128 8.53L10.167 8.416L10.078 8.295L10.233 8.249L10.342 7.953L10.205 7.876L10.165 7.793L10.178 7.559L9.89 7.598L9.761 7.456L9.536 7.571L9.411 7.541L9.411 7.43L9.043 7.444L8.839 7.525L8.702 7.457L7.926 7.504L7.805 7.579L7.668 7.763L7.318 7.795L6.724 8.119L6.156 8.214L5.623 8.435L5.49 8.234L5.807 7.888L6.488 7.476L7.103 7.429L7.852 7.248L6.974 7.387L6.602 7.384L6.376 7.458L6.343 7.381L6.374 7.457L5.99 7.653L5.384 8.137L5.203 8.065L4.949 8.05L4.521 8.184L3.66 8.21ZM6.358 7.693L6.405 7.696L6.221 7.79ZM6.616 7.638L6.749 7.613L6.849 7.637L6.912 7.668L6.912 7.668L6.849 7.637L6.748 7.612L6.649 7.627L6.615 7.638L6.455 7.776ZM4.535 6.428L4.55 6.604L4.581 6.673L4.627 6.693L4.739 6.717L4.88 6.867L4.887 6.934L4.93 7.017L5.002 7.089L4.886 6.866L4.745 6.716L4.587 6.673L4.541 6.429L4.471 6.416ZM3.303 4.502L3.378 4.42L3.378 4.419ZM6.26 4.335L6.24 4.39L6.232 4.448L6.24 4.389ZM6.077 4.647L6.054 4.69L6.065 4.791L6.258 4.92L6.066 4.79ZM6.163 4.99L6.037 5.492L5.98 5.906L6.038 5.491ZM5.75 5.837L5.653 6.064L5.657 6.192L5.653 6.063ZM6.189 6.46L6.319 6.821L6.34 6.924L6.32 6.822L6.19 6.462L6.268 6.073ZM6.807 6.273L6.873 6.084L6.873 6.084ZM6.872 6.45L6.872 6.45L6.868 6.443ZM6.938 6.661L6.877 6.475L6.938 6.661L6.971 6.648L7.018 6.629L7.155 6.561L7.185 6.557L7.19 6.539L7.249 6.491L7.283 6.45L7.325 6.334L7.331 6.271L7.358 6.232L7.518 6.151L7.526 6.088L7.518 6.151L7.358 6.232L7.331 6.271L7.283 6.45L7.19 6.538L7.185 6.557L7.155 6.561ZM7.824 7.224L7.863 7.246L7.771 7.164ZM6.28 7.352L6.299 7.384L6.3 7.384ZM6.541 7.27L6.461 7.295L6.28 7.352ZM6.196 6.841L6.135 6.885L6.091 6.931L6.068 6.971L6.07 7.048L6.083 7.143L6.128 7.293L6.163 7.397L6.07 6.972L6.198 6.842L6.301 6.846ZM7.718 6.83L7.869 6.821L7.718 6.83ZM7.035 6.282L7.035 6.282L6.999 6.153ZM9.743 6.736L9.742 6.736L9.744 6.738ZM21.086 4.056L22.841 3.508L23.865 5.19L23.899 5.804L24.586 5.399L25.255 5.218L25.533 4.965L25.864 4.476L25.973 4.09L26.329 3.656L26.902 3.36L27.246 3.421L27.384 3.596L27.324 4.066L26.875 4.533L26.996 4.648L27.197 4.995L27.108 5.234L27.097 5.605L26.892 5.895L26.541 6.03L26.251 5.933L26.07 5.763L25.994 5.188L25.62 5.389L25.659 5.556L25.508 5.93L25.128 6.213L25.373 6.347L25.863 6.3L26.626 6.309L27.041 6.582L27.522 7.487L28.078 7.468L28.332 6.978L29.143 6.413L29.899 6.008L29.875 5.67L30.388 5.303L30.883 5.399L31.015 5.779L31.106 6.678L30.647 7.16L30.283 7.355L29.378 7.647L28.577 8.09L28.021 8.232L27.333 8.128L26.692 7.779L26.353 7.383L25.728 7.264L25.081 7.459L24.397 6.936L23.431 7.713L22.434 7.446L22.083 6.575L21.451 6.252L20.341 6.716L19.904 5.318L19.894 4.749Z","sec":[{"d":"M8.061 7.446L7.888 7.479L7.801 7.534L7.597 7.772L7.318 7.795L6.724 8.119L6.156 8.214L5.623 8.435L5.49 8.234L5.807 7.888L6.063 7.762L6.154 7.924L6.256 7.878L6.221 7.789L6.358 7.693L6.405 7.696L6.455 7.776L6.649 7.627L6.749 7.613L6.912 7.668L7.032 7.664L7.15 7.599L7.295 7.571L7.329 7.516L7.374 7.578L7.55 7.444L7.503 7.349L7.737 7.285L7.843 7.276L7.897 7.401Z"},{"d":"M7.137 7.025L7.1 6.904L7.107 6.612L7.283 6.45L7.358 6.232L7.518 6.151L7.526 6.088L7.658 6.04L7.761 6.158L7.908 6.47L7.869 6.821L7.718 6.83L7.742 6.936L7.66 7.006L7.35 7.074L7.33 7.117L7.358 7.167L7.439 7.217L7.142 7.152L7.057 7.031Z"},{"d":"M11.419 3.886L11.075 4.266L10.978 4.424L11.116 4.553L11.244 4.742L11.168 4.968L11.301 5.152L11.444 5.224L11.598 5.378L11.608 5.608L11.557 5.741L11.393 5.864L10.712 5.91L10.348 6.136L9.897 6.52L9.784 6.638L9.748 6.722L9.814 6.673L9.929 6.659L9.898 6.733L10.02 6.838L10.111 6.764L10.055 7.011L10.18 7.119L10.236 7.212L10.433 7.228L10.485 7.315L10.596 7.327L10.615 7.366L10.524 7.53L10.545 7.663L10.514 7.698L10.524 7.772L10.678 7.865L10.968 7.83L11.145 7.886L11.328 7.87L11.198 8.003L10.942 7.974L10.606 8.033L10.501 7.973L10.383 7.772L10.336 7.472L10.047 7.436L9.96 7.357L9.898 7.231L9.694 7.241L9.464 7.332L9.097 7.214L9.007 7.298L8.786 7.42L8.327 7.456L8.061 7.446L7.897 7.401L7.843 7.276L7.868 7.249L7.771 7.164L7.718 6.83L7.869 6.821L7.934 7.058L8.052 7.089L8.216 7.079L8.267 6.848L8.416 6.669L8.483 6.5L8.616 6.028L8.58 5.752L8.641 5.516L8.667 5.111L8.621 4.896L8.529 4.706L8.422 4.553L8.358 4.534L8.503 4.322L8.647 3.902L8.749 3.697L8.744 3.507L8.826 3.256L8.98 3.102L9.154 3.108L9.354 3.297L9.676 3.4L9.948 3.692L10.153 3.769L10.358 3.717L10.548 3.364L10.747 3.159L11.034 2.944L11.28 2.857L11.444 2.954L11.552 3.138L11.557 3.415ZM9.742 6.736L9.743 6.736L9.743 6.733Z"},{"d":"M6.85 2.734L6.812 2.847L6.821 2.933L6.889 2.933L6.975 2.984L6.996 2.958L7.107 2.954L7.063 3.032L7.081 3.069L7.14 3.082L7.116 3.16L7.149 3.195L7.083 3.237L7.081 3.349L7.243 3.515L7.218 3.63L7.259 3.646L7.325 3.578L7.354 3.643L7.456 3.666L7.354 3.77L7.39 3.936L7.364 3.956L7.409 4.067L7.501 4.106L7.478 4.242L7.598 4.366L7.644 4.367L7.663 4.238L7.602 4.148L7.662 4.154L7.756 4.034L7.774 3.95L7.807 4.002L7.759 4.124L7.768 4.221L7.795 4.251L7.907 4.266L7.805 4.342L7.843 4.529L7.879 4.571L8.04 4.496L8.198 4.316L8.549 4.215L8.358 4.534L8.422 4.553L8.529 4.706L8.621 4.896L8.667 5.111L8.641 5.516L8.58 5.752L8.616 6.028L8.483 6.5L8.416 6.669L8.267 6.848L8.216 7.079L8.052 7.089L7.934 7.058L7.878 6.92L7.863 6.759L7.908 6.47L7.761 6.158L7.639 6.03L7.421 6.155L7.036 6.283L6.999 6.153L6.875 6.084L6.562 6.014L5.658 6.194L5.653 6.063L5.751 5.836L5.98 5.906L6.038 5.491L6.164 4.989L6.259 4.92L6.164 4.83L6.066 4.79L6.054 4.689L6.233 4.447L6.331 4.217L6.336 3.959L6.443 3.649L6.461 3.373L6.687 3.089L6.764 2.849Z"},{"d":"M4.227 1.901L4.202 1.965L4.233 2.046L4.269 2.033L4.338 2.078L4.432 2.006L4.405 2.078L4.423 2.136L4.482 2.117L4.532 2.156L4.619 2.112L4.557 2.201L4.601 2.222L4.629 2.303L4.668 2.307L4.638 2.344L4.797 2.528L4.775 2.629L4.795 2.691L4.888 2.762L4.942 2.762L4.937 2.794L5.024 2.823L5.085 2.889L5.136 2.887L5.213 2.812L5.308 2.812L5.329 2.769L5.436 2.763L5.542 2.643L5.554 2.588L5.562 2.653L5.686 2.778L6.019 2.954L6.06 2.915L6.055 2.749L6.122 2.93L6.218 2.791L6.236 2.792L6.19 2.892L6.194 3.036L6.305 3.15L6.384 3.318L6.388 3.423L6.425 3.425L6.46 3.38L6.443 3.65L6.336 3.96L6.33 4.219L6.232 4.448L6.054 4.69L6.065 4.791L6.163 4.831L6.258 4.921L6.163 4.99L6.037 5.492L5.98 5.907L5.75 5.837L5.653 6.064L5.657 6.195L4.883 6.336L4.659 6.454L4.542 6.431L4.519 6.328L4.385 6.17L4.285 6.127L4.165 5.888L4.124 5.855L4.045 5.865L3.764 5.684L3.598 5.403L3.5 5.313L3.418 5.282L3.346 5.132L3.255 5.05L3.189 4.849L3.271 4.569L3.414 4.353L3.57 3.963L3.675 3.575L3.595 3.403L3.58 2.966L3.852 2.416L3.909 2.165L4.04 1.94L4.05 2.033Z"},{"d":"M6.189 6.46L6.338 6.922L6.301 6.844L6.259 6.832L6.135 6.885L6.068 6.971L6.083 7.143L6.163 7.397L6.279 7.351L6.299 7.384L6.342 7.379L6.374 7.457L5.99 7.653L5.475 8.06L5.131 7.405L5.182 7.214L5.149 7.132L5.07 7.083L5.003 7.089L4.893 6.934L4.886 6.866L4.745 6.716L4.587 6.673L4.541 6.428L4.658 6.451L4.883 6.333L6.266 6.071Z"},{"d":"M7.55 7.444L7.374 7.578L7.329 7.516L7.295 7.571L7.15 7.599L7.032 7.664L6.911 7.668L6.748 7.612L6.649 7.627L6.455 7.775L6.405 7.696L6.358 7.693L6.221 7.789L6.256 7.878L6.154 7.924L6.038 7.717L6.317 7.551L6.608 7.445L6.915 7.454L7.503 7.349Z"},{"d":"M6.678 7.266L6.918 7.251L7.178 7.287L7.195 7.344L6.926 7.392L6.602 7.384L6.376 7.458L6.344 7.381L6.301 7.386L6.28 7.352L6.726 7.202Z"},{"d":"M3.795 0.405L3.638 1.026L3.6 1.05L3.634 1.201L3.779 1.234L3.845 1.427L3.906 1.348L3.932 1.363L3.912 1.434L3.973 1.538L4.041 1.939L3.91 2.164L3.852 2.415L3.58 2.965L3.596 3.402L3.676 3.574L3.571 3.962L3.415 4.351L3.272 4.568L3.189 4.848L3.256 5.048L3.346 5.131L3.418 5.281L3.501 5.312L3.599 5.401L3.764 5.682L4.045 5.864L4.124 5.854L4.166 5.887L4.286 6.126L4.385 6.169L4.52 6.327L4.543 6.43L4.472 6.416L3.504 6.626L3.279 6.796L3.146 7.041L3.071 7.782L3.116 7.898L3.037 7.874L2.968 7.805L2.801 7.533L2.74 7.497L2.408 7.102L2.55 6.597L2.501 6.459L2.607 6.374L2.507 6.188L2.519 6.034L2.344 5.904L2.208 5.887L1.961 5.963L1.885 6.019L1.837 5.945L1.886 5.897L1.857 5.769L1.882 5.723L1.866 5.515L1.722 5.394L1.611 5.365L1.425 5.379L1.327 5.44L1.218 5.456L1.184 5.5L1.088 5.514L0.992 5.599L0.919 5.53L0.777 5.518L0.798 5.431L0.744 5.384L0.771 5.32L0.739 5.316L0.691 5.225L0.625 5.219L0.798 5.141L1.033 5.208L1.131 5.147L1.13 5.105L1.038 5.087L0.95 4.987L0.947 4.87L1.089 4.903L1.157 4.835L1.016 4.654L1.032 4.452L1.003 4.345L0.889 4.243L0.896 4.173L1.234 4.21L1.314 4.183L1.396 4.251L1.488 4.25L1.564 4.139L1.658 4.117L1.863 3.968L1.836 3.865L1.853 3.773L1.955 3.688L2.011 3.545L1.954 3.403L1.703 3.263L1.485 3.43L1.549 3.068L1.417 2.934L1.248 2.927L1.1 3.206L0.986 3.214L0.812 3.14L0.691 3.171L0.67 3.091L0.586 3.088L0.646 3.04L0.694 2.9L0.676 2.856L0.607 2.824L0.583 2.726L0.678 2.481L0.452 2.285L0.374 2.264L0.338 2.291L0.228 2.253L0.227 2.051L0.284 2.045L0.289 1.983L0.166 1.938L0.158 1.859L0.176 1.909L0.208 1.911L0.291 1.737L0.318 1.79L0.518 1.898L0.721 1.858L0.855 1.876L1.048 1.759L1.154 1.739L1.05 1.992L1.287 2.177L1.467 2.197L1.504 2.239L1.502 2.371L1.563 2.419L1.76 2.516L1.968 2.419L2.151 2.431L2.139 2.358L2.06 2.259L2.096 2.203L2.081 2.129L2.034 2.069L1.928 2.062L1.978 1.988L1.899 1.928L1.974 1.914L2.078 1.778L2.103 1.853L2.387 1.784L2.389 1.677L2.325 1.577L2.454 1.611L2.484 1.556L2.422 1.404L2.439 1.332L2.398 1.282L2.412 1.221L2.556 1.449L2.734 1.556L2.795 1.484L2.746 1.464L2.754 1.253L2.846 1.163L2.89 1.161L2.912 1.083L2.971 1.063L2.968 0.962L2.92 0.961L2.813 0.852L2.664 0L3.851 0Z"},{"d":"M6.807 6.273L7.005 6.904L7.069 7.061L7.142 7.152L7.439 7.217L7.358 7.167L7.33 7.117L7.35 7.074L7.448 7.038L7.547 7.046L7.724 6.974L7.771 7.164L7.868 7.249L7.748 7.242L7.195 7.344L7.178 7.287L6.918 7.251L6.678 7.266L6.726 7.202L6.165 7.398L6.084 7.144L6.07 6.972L6.198 6.842L6.302 6.846L6.34 6.924L6.19 6.462L6.268 6.073L6.562 6.014L6.873 6.084Z"},{"d":"M7.208 6.478L7.112 6.5L7.009 6.458L7.006 6.3L7.421 6.155L7.526 6.088L7.518 6.151L7.331 6.271L7.283 6.45L7.236 6.499Z"},{"d":"M12 8.26L11.933 8.292L11.924 8.253L11.628 8.178L11.564 8.243L11.545 8.203L11.489 8.2L11.411 8.135L11.28 8.134L11.236 8.163L11.209 8.28L11.219 8.43L11.109 8.466L11.142 8.395L11.099 8.24L11.032 8.155L10.887 8.152L10.551 8.23L10.348 8.371L10.3 8.483L10.127 8.53L10.169 8.477L10.167 8.416L10.078 8.295L10.191 8.289L10.233 8.249L10.342 7.953L10.205 7.876L10.165 7.793L10.186 7.566L9.89 7.598L9.762 7.456L9.703 7.454L9.536 7.571L9.411 7.541L9.411 7.43L9.323 7.456L9.043 7.444L8.839 7.525L8.702 7.457L8.35 7.507L7.935 7.502L7.805 7.579L7.679 7.756L7.597 7.772L7.801 7.534L7.888 7.479L8.061 7.446L8.327 7.456L8.815 7.415L8.82 7.384L9.007 7.298L9.097 7.214L9.464 7.332L9.809 7.218L9.898 7.231L9.96 7.357L10.047 7.436L10.336 7.472L10.383 7.772L10.501 7.973L10.606 8.033L10.942 7.974L11.198 8.003L11.328 7.87L11.602 7.752L11.826 7.76L12 7.656Z"},{"d":"M7.035 6.282L7.006 6.3L7.009 6.458L7.112 6.5L7.208 6.478L7.236 6.499L7.185 6.557L6.938 6.661L6.807 6.273L6.873 6.084L6.999 6.153Z"},{"d":"M7.057 7.031L6.938 6.661L7.155 6.561L7.099 6.63L7.091 6.716L7.137 7.025Z"},{"d":"M3.118 7.897L3.116 7.898L3.111 7.897ZM3.064 7.781L3.139 7.04L3.271 6.795L3.496 6.625L4.465 6.414L4.535 6.428L4.581 6.673L4.739 6.717L4.88 6.867L4.887 6.934L4.997 7.09L5.07 7.083L5.149 7.132L5.182 7.214L5.131 7.405L5.475 8.06L5.384 8.137L5.203 8.065L4.949 8.05L4.521 8.184L3.66 8.21L3.293 8.09L3.136 7.935L3.126 7.898L3.118 7.897Z"}],"hex":[{"x":2.944,"y":0.2,"den":1126,"id":"TR-01","acc":6.82},{"x":3.291,"y":0.2,"den":1126,"id":"TR-02","acc":6.86},{"x":3.637,"y":0.2,"den":1126,"id":"TR-03","acc":6.91},{"x":2.771,"y":0.5,"den":1126,"id":"TR-04","acc":6.51},{"x":3.118,"y":0.5,"den":1126,"id":"TR-05","acc":6.54},{"x":3.464,"y":0.5,"den":1126,"id":"TR-06","acc":6.58},{"x":2.944,"y":0.8,"den":1126,"id":"TR-07","acc":6.22},{"x":3.291,"y":0.8,"den":1126,"id":"TR-08","acc":6.26},{"x":3.637,"y":0.8,"den":1126,"id":"TR-09","acc":6.32},{"x":3.118,"y":1.1,"den":1126,"id":"TR-10","acc":5.94},{"x":3.464,"y":1.1,"den":1126,"id":"TR-11","acc":5.99},{"x":2.944,"y":1.4,"den":1126,"id":"TR-12","acc":5.62},{"x":3.291,"y":1.4,"den":1126,"id":"TR-13","acc":5.67},{"x":3.637,"y":1.4,"den":1126,"id":"TR-14","acc":5.73},{"x":2.425,"y":1.7,"den":1126,"id":"TR-15","acc":5.3},{"x":2.771,"y":1.7,"den":1126,"id":"TR-16","acc":5.31},{"x":3.118,"y":1.7,"den":1126,"id":"TR-17","acc":5.35},{"x":3.464,"y":1.7,"den":1126,"id":"TR-18","acc":5.4},{"x":3.811,"y":1.7,"den":1126,"id":"TR-19","acc":5.48},{"x":0.52,"y":2.0,"den":1126,"id":"TR-20","acc":5.35},{"x":0.866,"y":2.0,"den":1126,"id":"TR-21","acc":5.24},{"x":2.252,"y":2.0,"den":1126,"id":"TR-22","acc":5.0},{"x":2.598,"y":2.0,"den":1126,"id":"TR-23","acc":5.0},{"x":2.944,"y":2.0,"den":1126,"id":"TR-24","acc":5.03},{"x":3.291,"y":2.0,"den":1126,"id":"TR-25","acc":5.07},{"x":3.637,"y":2.0,"den":1126,"id":"TR-26","acc":5.15},{"x":3.984,"y":2.0,"den":1126,"id":"TR-27","acc":5.24},{"x":0.693,"y":2.3,"den":1126,"id":"TR-28","acc":5.01},{"x":1.039,"y":2.3,"den":1126,"id":"TR-29","acc":4.9},{"x":1.386,"y":2.3,"den":1126,"id":"TR-30","acc":4.81},{"x":2.425,"y":2.3,"den":1126,"id":"TR-31","acc":4.7},{"x":2.771,"y":2.3,"den":1126,"id":"TR-32","acc":4.71},{"x":3.118,"y":2.3,"den":1126,"id":"TR-33","acc":4.75},{"x":3.464,"y":2.3,"den":1126,"id":"TR-34","acc":4.81},{"x":3.811,"y":2.3,"den":1126,"id":"TR-35","acc":4.9},{"x":4.157,"y":2.3,"den":1758,"id":"LD-01","acc":5.01},{"x":4.503,"y":2.3,"den":1758,"id":"LD-02","acc":5.14},{"x":0.866,"y":2.6,"den":1126,"id":"TR-36","acc":4.67},{"x":1.212,"y":2.6,"den":1126,"id":"TR-37","acc":4.57},{"x":1.559,"y":2.6,"den":1126,"id":"TR-38","acc":4.49},{"x":1.905,"y":2.6,"den":1126,"id":"TR-39","acc":4.43},{"x":2.252,"y":2.6,"den":1126,"id":"TR-40","acc":4.4},{"x":2.598,"y":2.6,"den":1126,"id":"TR-41","acc":4.4},{"x":2.944,"y":2.6,"den":1126,"id":"TR-42","acc":4.43},{"x":3.291,"y":2.6,"den":1126,"id":"TR-43","acc":4.48},{"x":3.637,"y":2.6,"den":1126,"id":"TR-44","acc":4.56},{"x":3.984,"y":2.6,"den":1758,"id":"LD-03","acc":4.67},{"x":4.33,"y":2.6,"den":1758,"id":"LD-04","acc":4.79},{"x":4.677,"y":2.6,"den":1758,"id":"LD-05","acc":4.94},{"x":1.039,"y":2.9,"den":1126,"id":"TR-45","acc":4.33},{"x":1.386,"y":2.9,"den":1126,"id":"TR-46","acc":4.23},{"x":1.732,"y":2.9,"den":1126,"id":"TR-47","acc":4.16},{"x":2.078,"y":2.9,"den":1126,"id":"TR-48","acc":4.12},{"x":2.425,"y":2.9,"den":1126,"id":"TR-49","acc":4.1},{"x":2.771,"y":2.9,"den":1126,"id":"TR-50","acc":4.12},{"x":3.118,"y":2.9,"den":1126,"id":"TR-51","acc":4.16},{"x":3.464,"y":2.9,"den":1126,"id":"TR-52","acc":4.23},{"x":3.811,"y":2.9,"den":1758,"id":"LD-06","acc":4.33},{"x":4.157,"y":2.9,"den":1758,"id":"LD-07","acc":4.45},{"x":4.503,"y":2.9,"den":1758,"id":"LD-08","acc":4.6},{"x":4.85,"y":2.9,"den":1758,"id":"LD-09","acc":4.72},{"x":5.196,"y":2.9,"den":1758,"id":"LD-10","acc":4.63},{"x":5.543,"y":2.9,"den":1758,"id":"LD-11","acc":4.55},{"x":1.559,"y":3.2,"den":1126,"id":"TR-53","acc":3.9},{"x":1.905,"y":3.2,"den":1126,"id":"TR-54","acc":3.84},{"x":2.252,"y":3.2,"den":1126,"id":"TR-55","acc":3.8},{"x":2.598,"y":3.2,"den":1126,"id":"TR-56","acc":3.8},{"x":2.944,"y":3.2,"den":1126,"id":"TR-57","acc":3.84},{"x":3.291,"y":3.2,"den":1126,"id":"TR-58","acc":3.9},{"x":3.637,"y":3.2,"den":1758,"id":"LD-12","acc":3.99},{"x":3.984,"y":3.2,"den":1758,"id":"LD-13","acc":4.11},{"x":4.33,"y":3.2,"den":1758,"id":"LD-14","acc":4.25},{"x":4.677,"y":3.2,"den":1758,"id":"LD-15","acc":4.42},{"x":5.023,"y":3.2,"den":1758,"id":"LD-16","acc":4.38},{"x":5.369,"y":3.2,"den":1758,"id":"LD-17","acc":4.29},{"x":5.716,"y":3.2,"den":1758,"id":"LD-18","acc":4.23},{"x":6.062,"y":3.2,"den":1758,"id":"LD-19","acc":4.19},{"x":6.755,"y":3.2,"den":1641,"id":"HU-01","acc":4.16},{"x":7.101,"y":3.2,"den":1641,"id":"HU-02","acc":4.09},{"x":9.18,"y":3.2,"den":463,"id":"AR-01","acc":4.26},{"x":10.912,"y":3.2,"den":463,"id":"AR-02","acc":4.87},{"x":11.258,"y":3.2,"den":463,"id":"AR-03","acc":5.04},{"x":2.078,"y":3.5,"den":1126,"id":"TR-59","acc":3.52},{"x":2.425,"y":3.5,"den":1126,"id":"TR-60","acc":3.5},{"x":2.771,"y":3.5,"den":1126,"id":"TR-61","acc":3.52},{"x":3.118,"y":3.5,"den":1126,"id":"TR-62","acc":3.57},{"x":3.464,"y":3.5,"den":1126,"id":"TR-63","acc":3.65},{"x":3.811,"y":3.5,"den":1758,"id":"LD-20","acc":3.76},{"x":4.157,"y":3.5,"den":1758,"id":"LD-21","acc":3.9},{"x":4.503,"y":3.5,"den":1758,"id":"LD-22","acc":4.07},{"x":4.85,"y":3.5,"den":1758,"id":"LD-23","acc":4.16},{"x":5.196,"y":3.5,"den":1758,"id":"LD-24","acc":4.05},{"x":5.543,"y":3.5,"den":1758,"id":"LD-25","acc":3.96},{"x":5.889,"y":3.5,"den":1758,"id":"LD-26","acc":3.91},{"x":6.235,"y":3.5,"den":1758,"id":"LD-27","acc":3.88},{"x":6.582,"y":3.5,"den":1641,"id":"HU-03","acc":3.88},{"x":6.928,"y":3.5,"den":1641,"id":"HU-04","acc":3.83},{"x":9.007,"y":3.5,"den":463,"id":"AR-04","acc":3.92},{"x":9.353,"y":3.5,"den":463,"id":"AR-05","acc":4.04},{"x":9.699,"y":3.5,"den":463,"id":"AR-06","acc":4.13},{"x":10.739,"y":3.5,"den":463,"id":"AR-07","acc":4.52},{"x":11.085,"y":3.5,"den":463,"id":"AR-08","acc":4.7},{"x":11.432,"y":3.5,"den":463,"id":"AR-09","acc":4.89},{"x":1.905,"y":3.8,"den":1126,"id":"TR-64","acc":3.24},{"x":2.252,"y":3.8,"den":1126,"id":"TR-65","acc":3.21},{"x":2.598,"y":3.8,"den":1126,"id":"TR-66","acc":3.21},{"x":2.944,"y":3.8,"den":1126,"id":"TR-67","acc":3.24},{"x":3.291,"y":3.8,"den":1126,"id":"TR-68","acc":3.32},{"x":3.637,"y":3.8,"den":1758,"id":"LD-28","acc":3.42},{"x":3.984,"y":3.8,"den":1758,"id":"LD-29","acc":3.56},{"x":4.33,"y":3.8,"den":1758,"id":"LD-30","acc":3.72},{"x":4.677,"y":3.8,"den":1758,"id":"LD-31","acc":3.91},{"x":5.023,"y":3.8,"den":1758,"id":"LD-32","acc":3.82},{"x":5.369,"y":3.8,"den":1758,"id":"LD-33","acc":3.71},{"x":5.716,"y":3.8,"den":1758,"id":"LD-34","acc":3.64},{"x":6.062,"y":3.8,"den":1758,"id":"LD-35","acc":3.59},{"x":6.409,"y":3.8,"den":1641,"id":"HU-05","acc":3.58},{"x":6.755,"y":3.8,"den":1641,"id":"HU-06","acc":3.57},{"x":7.101,"y":3.8,"den":1641,"id":"HU-07","acc":3.5},{"x":8.833,"y":3.8,"den":463,"id":"AR-10","acc":3.59},{"x":9.18,"y":3.8,"den":463,"id":"AR-11","acc":3.7},{"x":9.526,"y":3.8,"den":463,"id":"AR-12","acc":3.8},{"x":9.873,"y":3.8,"den":463,"id":"AR-13","acc":3.9},{"x":10.219,"y":3.8,"den":463,"id":"AR-14","acc":4.02},{"x":10.566,"y":3.8,"den":463,"id":"AR-15","acc":4.18},{"x":10.912,"y":3.8,"den":463,"id":"AR-16","acc":4.35},{"x":11.258,"y":3.8,"den":463,"id":"AR-17","acc":4.54},{"x":1.732,"y":4.1,"den":1126,"id":"TR-69","acc":2.98},{"x":2.078,"y":4.1,"den":1126,"id":"TR-70","acc":2.92},{"x":2.425,"y":4.1,"den":1126,"id":"TR-71","acc":2.9},{"x":2.771,"y":4.1,"den":1126,"id":"TR-72","acc":2.92},{"x":3.118,"y":4.1,"den":1126,"id":"TR-73","acc":2.98},{"x":3.464,"y":4.1,"den":1126,"id":"TR-74","acc":3.08},{"x":3.811,"y":4.1,"den":1758,"id":"LD-36","acc":3.21},{"x":4.157,"y":4.1,"den":1758,"id":"LD-37","acc":3.38},{"x":4.503,"y":4.1,"den":1758,"id":"LD-38","acc":3.57},{"x":4.85,"y":4.1,"den":1758,"id":"LD-39","acc":3.6},{"x":5.196,"y":4.1,"den":1758,"id":"LD-40","acc":3.48},{"x":5.543,"y":4.1,"den":1758,"id":"LD-41","acc":3.38},{"x":5.889,"y":4.1,"den":1758,"id":"LD-42","acc":3.31},{"x":6.235,"y":4.1,"den":1758,"id":"LD-43","acc":3.28},{"x":6.582,"y":4.1,"den":1641,"id":"HU-08","acc":3.28},{"x":6.928,"y":4.1,"den":1641,"id":"HU-09","acc":3.25},{"x":7.275,"y":4.1,"den":1641,"id":"HU-10","acc":3.18},{"x":8.66,"y":4.1,"den":463,"id":"AR-18","acc":3.25},{"x":9.007,"y":4.1,"den":463,"id":"AR-19","acc":3.35},{"x":9.353,"y":4.1,"den":463,"id":"AR-20","acc":3.47},{"x":9.699,"y":4.1,"den":463,"id":"AR-21","acc":3.56},{"x":10.046,"y":4.1,"den":463,"id":"AR-22","acc":3.68},{"x":10.392,"y":4.1,"den":463,"id":"AR-23","acc":3.83},{"x":10.739,"y":4.1,"den":463,"id":"AR-24","acc":4.0},{"x":11.085,"y":4.1,"den":463,"id":"AR-25","acc":4.2},{"x":1.212,"y":4.4,"den":1126,"id":"TR-75","acc":2.87},{"x":1.559,"y":4.4,"den":1126,"id":"TR-76","acc":2.74},{"x":1.905,"y":4.4,"den":1126,"id":"TR-77","acc":2.65},{"x":2.252,"y":4.4,"den":1126,"id":"TR-78","acc":2.61},{"x":2.598,"y":4.4,"den":1126,"id":"TR-79","acc":2.61},{"x":2.944,"y":4.4,"den":1126,"id":"TR-80","acc":2.65},{"x":3.291,"y":4.4,"den":1126,"id":"TR-81","acc":2.74},{"x":3.637,"y":4.4,"den":1758,"id":"LD-44","acc":2.87},{"x":3.984,"y":4.4,"den":1758,"id":"LD-45","acc":3.03},{"x":4.33,"y":4.4,"den":1758,"id":"LD-46","acc":3.22},{"x":4.677,"y":4.4,"den":1758,"id":"LD-47","acc":3.41},{"x":5.023,"y":4.4,"den":1758,"id":"LD-48","acc":3.26},{"x":5.369,"y":4.4,"den":1758,"id":"LD-49","acc":3.14},{"x":5.716,"y":4.4,"den":1758,"id":"LD-50","acc":3.05},{"x":6.062,"y":4.4,"den":1758,"id":"LD-51","acc":2.99},{"x":6.409,"y":4.4,"den":1641,"id":"HU-11","acc":2.98},{"x":6.755,"y":4.4,"den":1641,"id":"HU-12","acc":2.97},{"x":7.101,"y":4.4,"den":1641,"id":"HU-13","acc":2.91},{"x":7.448,"y":4.4,"den":1641,"id":"HU-14","acc":2.86},{"x":7.794,"y":4.4,"den":1641,"id":"HU-15","acc":2.84},{"x":8.141,"y":4.4,"den":1641,"id":"HU-16","acc":2.86},{"x":8.487,"y":4.4,"den":463,"id":"AR-26","acc":2.92},{"x":8.833,"y":4.4,"den":463,"id":"AR-27","acc":3.01},{"x":9.18,"y":4.4,"den":463,"id":"AR-28","acc":3.14},{"x":9.526,"y":4.4,"den":463,"id":"AR-29","acc":3.22},{"x":9.873,"y":4.4,"den":463,"id":"AR-30","acc":3.34},{"x":10.219,"y":4.4,"den":463,"id":"AR-31","acc":3.48},{"x":10.566,"y":4.4,"den":463,"id":"AR-32","acc":3.66},{"x":10.912,"y":4.4,"den":463,"id":"AR-33","acc":3.85},{"x":1.386,"y":4.7,"den":1126,"id":"TR-82","acc":2.53},{"x":1.732,"y":4.7,"den":1126,"id":"TR-83","acc":2.4},{"x":2.078,"y":4.7,"den":1126,"id":"TR-84","acc":2.33},{"x":2.425,"y":4.7,"den":1126,"id":"TR-85","acc":2.3},{"x":2.771,"y":4.7,"den":1126,"id":"TR-86","acc":2.33},{"x":3.118,"y":4.7,"den":1126,"id":"TR-87","acc":2.4},{"x":3.464,"y":4.7,"den":1758,"id":"LD-52","acc":2.52},{"x":3.811,"y":4.7,"den":1758,"id":"LD-53","acc":2.68},{"x":4.157,"y":4.7,"den":1758,"id":"LD-54","acc":2.88},{"x":4.503,"y":4.7,"den":1758,"id":"LD-55","acc":3.1},{"x":4.85,"y":4.7,"den":1758,"id":"LD-56","acc":3.07},{"x":5.196,"y":4.7,"den":1758,"id":"LD-57","acc":2.92},{"x":5.543,"y":4.7,"den":1758,"id":"LD-58","acc":2.8},{"x":5.889,"y":4.7,"den":1758,"id":"LD-59","acc":2.72},{"x":6.235,"y":4.7,"den":1641,"id":"HU-17","acc":2.68},{"x":6.582,"y":4.7,"den":1641,"id":"HU-18","acc":2.68},{"x":6.928,"y":4.7,"den":1641,"id":"HU-19","acc":2.65},{"x":7.275,"y":4.7,"den":1641,"id":"HU-20","acc":2.59},{"x":7.621,"y":4.7,"den":1641,"id":"HU-21","acc":2.54},{"x":7.967,"y":4.7,"den":1641,"id":"HU-22","acc":2.55},{"x":8.314,"y":4.7,"den":1641,"id":"HU-23","acc":2.59},{"x":8.66,"y":4.7,"den":463,"id":"AR-34","acc":2.67},{"x":9.007,"y":4.7,"den":463,"id":"AR-35","acc":2.8},{"x":9.353,"y":4.7,"den":463,"id":"AR-36","acc":2.88},{"x":9.699,"y":4.7,"den":463,"id":"AR-37","acc":2.99},{"x":10.046,"y":4.7,"den":463,"id":"AR-38","acc":3.14},{"x":10.392,"y":4.7,"den":463,"id":"AR-39","acc":3.31},{"x":10.739,"y":4.7,"den":463,"id":"AR-40","acc":3.51},{"x":11.085,"y":4.7,"den":463,"id":"AR-41","acc":3.73},{"x":1.212,"y":5.0,"den":1126,"id":"TR-88","acc":2.34},{"x":1.559,"y":5.0,"den":1126,"id":"TR-89","acc":2.18},{"x":1.905,"y":5.0,"den":1126,"id":"TR-90","acc":2.07},{"x":2.252,"y":5.0,"den":1126,"id":"TR-91","acc":2.01},{"x":2.598,"y":5.0,"den":1126,"id":"TR-92","acc":2.01},{"x":2.944,"y":5.0,"den":1126,"id":"TR-93","acc":2.07},{"x":3.291,"y":5.0,"den":1758,"id":"LD-60","acc":2.18},{"x":3.637,"y":5.0,"den":1758,"id":"LD-61","acc":2.34},{"x":3.984,"y":5.0,"den":1758,"id":"LD-62","acc":2.54},{"x":4.33,"y":5.0,"den":1758,"id":"LD-63","acc":2.76},{"x":4.677,"y":5.0,"den":1758,"id":"LD-64","acc":2.91},{"x":5.023,"y":5.0,"den":1758,"id":"LD-65","acc":2.72},{"x":5.369,"y":5.0,"den":1758,"id":"LD-66","acc":2.57},{"x":5.716,"y":5.0,"den":1758,"id":"LD-67","acc":2.46},{"x":6.062,"y":5.0,"den":1758,"id":"LD-68","acc":2.4},{"x":6.409,"y":5.0,"den":1641,"id":"HU-24","acc":2.38},{"x":6.755,"y":5.0,"den":1641,"id":"HU-25","acc":2.38},{"x":7.101,"y":5.0,"den":1641,"id":"HU-26","acc":2.33},{"x":7.448,"y":5.0,"den":1641,"id":"HU-27","acc":2.26},{"x":7.794,"y":5.0,"den":1641,"id":"HU-28","acc":2.24},{"x":8.141,"y":5.0,"den":1641,"id":"HU-29","acc":2.27},{"x":8.487,"y":5.0,"den":1641,"id":"HU-30","acc":2.34},{"x":8.833,"y":5.0,"den":463,"id":"AR-42","acc":2.45},{"x":9.18,"y":5.0,"den":463,"id":"AR-43","acc":2.55},{"x":9.526,"y":5.0,"den":463,"id":"AR-44","acc":2.65},{"x":9.873,"y":5.0,"den":463,"id":"AR-45","acc":2.79},{"x":10.219,"y":5.0,"den":463,"id":"AR-46","acc":2.97},{"x":10.566,"y":5.0,"den":463,"id":"AR-47","acc":3.17},{"x":10.912,"y":5.0,"den":463,"id":"AR-48","acc":3.39},{"x":1.039,"y":5.3,"den":1126,"id":"TR-94","acc":2.2},{"x":1.386,"y":5.3,"den":1126,"id":"TR-95","acc":1.99},{"x":1.732,"y":5.3,"den":1126,"id":"TR-96","acc":1.84},{"x":2.078,"y":5.3,"den":1126,"id":"TR-97","acc":1.74},{"x":2.425,"y":5.3,"den":1126,"id":"TR-98","acc":1.7},{"x":2.771,"y":5.3,"den":1126,"id":"TR-99","acc":1.74},{"x":3.118,"y":5.3,"den":1126,"id":"TR-100","acc":1.84},{"x":3.464,"y":5.3,"den":1126,"id":"TR-101","acc":1.99},{"x":3.811,"y":5.3,"den":1758,"id":"LD-69","acc":2.19},{"x":4.157,"y":5.3,"den":1758,"id":"LD-70","acc":2.43},{"x":4.503,"y":5.3,"den":1758,"id":"LD-71","acc":2.68},{"x":4.85,"y":5.3,"den":1758,"id":"LD-72","acc":2.56},{"x":5.196,"y":5.3,"den":1758,"id":"LD-73","acc":2.38},{"x":5.543,"y":5.3,"den":1758,"id":"LD-74","acc":2.23},{"x":5.889,"y":5.3,"den":1758,"id":"LD-75","acc":2.13},{"x":6.235,"y":5.3,"den":1641,"id":"HU-31","acc":2.08},{"x":6.582,"y":5.3,"den":1641,"id":"HU-32","acc":2.08},{"x":6.928,"y":5.3,"den":1641,"id":"HU-33","acc":2.06},{"x":7.275,"y":5.3,"den":1641,"id":"HU-34","acc":2.0},{"x":7.621,"y":5.3,"den":1641,"id":"HU-35","acc":1.95},{"x":7.967,"y":5.3,"den":1641,"id":"HU-36","acc":1.95},{"x":8.314,"y":5.3,"den":1641,"id":"HU-37","acc":2.0},{"x":8.66,"y":5.3,"den":1641,"id":"HU-38","acc":2.11},{"x":9.007,"y":5.3,"den":463,"id":"AR-49","acc":2.22},{"x":9.353,"y":5.3,"den":463,"id":"AR-50","acc":2.31},{"x":9.699,"y":5.3,"den":463,"id":"AR-51","acc":2.45},{"x":10.046,"y":5.3,"den":463,"id":"AR-52","acc":2.62},{"x":10.392,"y":5.3,"den":463,"id":"AR-53","acc":2.83},{"x":10.739,"y":5.3,"den":463,"id":"AR-54","acc":3.06},{"x":11.085,"y":5.3,"den":463,"id":"AR-55","acc":3.31},{"x":11.432,"y":5.3,"den":463,"id":"AR-56","acc":3.58},{"x":1.905,"y":5.6,"den":1126,"id":"TR-102","acc":1.49},{"x":2.252,"y":5.6,"den":1126,"id":"TR-103","acc":1.41},{"x":2.598,"y":5.6,"den":1126,"id":"TR-104","acc":1.41},{"x":2.944,"y":5.6,"den":1126,"id":"TR-105","acc":1.49},{"x":3.291,"y":5.6,"den":1126,"id":"TR-106","acc":1.65},{"x":3.637,"y":5.6,"den":1126,"id":"TR-107","acc":1.85},{"x":3.984,"y":5.6,"den":1758,"id":"LD-76","acc":2.09},{"x":4.33,"y":5.6,"den":1758,"id":"LD-77","acc":2.36},{"x":4.677,"y":5.6,"den":1758,"id":"LD-78","acc":2.44},{"x":5.023,"y":5.6,"den":1758,"id":"LD-79","acc":2.22},{"x":5.369,"y":5.6,"den":1758,"id":"LD-80","acc":2.03},{"x":5.716,"y":5.6,"den":1758,"id":"LD-81","acc":1.89},{"x":6.062,"y":5.6,"den":1641,"id":"HU-39","acc":1.8},{"x":6.409,"y":5.6,"den":1641,"id":"HU-40","acc":1.78},{"x":6.755,"y":5.6,"den":1641,"id":"HU-41","acc":1.78},{"x":7.101,"y":5.6,"den":1641,"id":"HU-42","acc":1.74},{"x":7.448,"y":5.6,"den":1641,"id":"HU-43","acc":1.67},{"x":7.794,"y":5.6,"den":1641,"id":"HU-44","acc":1.64},{"x":8.141,"y":5.6,"den":1641,"id":"HU-45","acc":1.67},{"x":8.487,"y":5.6,"den":1641,"id":"HU-46","acc":1.77},{"x":8.833,"y":5.6,"den":463,"id":"AR-57","acc":1.9},{"x":9.18,"y":5.6,"den":463,"id":"AR-58","acc":1.97},{"x":9.526,"y":5.6,"den":463,"id":"AR-59","acc":2.1},{"x":9.873,"y":5.6,"den":463,"id":"AR-60","acc":2.27},{"x":10.219,"y":5.6,"den":463,"id":"AR-61","acc":2.48},{"x":10.566,"y":5.6,"den":463,"id":"AR-62","acc":2.72},{"x":10.912,"y":5.6,"den":463,"id":"AR-63","acc":2.98},{"x":11.258,"y":5.6,"den":463,"id":"AR-64","acc":3.26},{"x":11.605,"y":5.6,"den":463,"id":"AR-65","acc":3.55},{"x":2.078,"y":5.9,"den":1126,"id":"TR-108","acc":1.15},{"x":2.425,"y":5.9,"den":1126,"id":"TR-109","acc":1.1},{"x":2.771,"y":5.9,"den":1126,"id":"TR-110","acc":1.15},{"x":3.118,"y":5.9,"den":1126,"id":"TR-111","acc":1.3},{"x":3.464,"y":5.9,"den":1126,"id":"TR-112","acc":1.51},{"x":3.811,"y":5.9,"den":1126,"id":"TR-113","acc":1.77},{"x":4.157,"y":5.9,"den":1126,"id":"TR-114","acc":2.05},{"x":4.503,"y":5.9,"den":1758,"id":"LD-82","acc":2.19},{"x":4.85,"y":5.9,"den":1758,"id":"LD-83","acc":2.09},{"x":5.196,"y":5.9,"den":1758,"id":"LD-84","acc":1.87},{"x":5.543,"y":5.9,"den":1758,"id":"LD-85","acc":1.68},{"x":5.889,"y":5.9,"den":1641,"id":"HU-47","acc":1.55},{"x":6.235,"y":5.9,"den":1641,"id":"HU-48","acc":1.48},{"x":6.582,"y":5.9,"den":1641,"id":"HU-49","acc":1.48},{"x":6.928,"y":5.9,"den":1641,"id":"HU-50","acc":1.47},{"x":7.275,"y":5.9,"den":1641,"id":"HU-51","acc":1.41},{"x":7.621,"y":5.9,"den":1641,"id":"HU-52","acc":1.35},{"x":7.967,"y":5.9,"den":1641,"id":"HU-53","acc":1.35},{"x":8.314,"y":5.9,"den":1641,"id":"HU-54","acc":1.43},{"x":8.66,"y":5.9,"den":463,"id":"AR-66","acc":1.57},{"x":9.007,"y":5.9,"den":463,"id":"AR-67","acc":1.64},{"x":9.353,"y":5.9,"den":463,"id":"AR-68","acc":1.75},{"x":9.699,"y":5.9,"den":463,"id":"AR-69","acc":1.93},{"x":10.046,"y":5.9,"den":463,"id":"AR-70","acc":2.15},{"x":10.392,"y":5.9,"den":463,"id":"AR-71","acc":2.39},{"x":10.739,"y":5.9,"den":463,"id":"AR-72","acc":2.66},{"x":2.598,"y":6.2,"den":1126,"id":"TR-115","acc":0.82},{"x":2.944,"y":6.2,"den":1126,"id":"TR-116","acc":0.95},{"x":3.291,"y":6.2,"den":1126,"id":"TR-117","acc":1.18},{"x":3.637,"y":6.2,"den":1126,"id":"TR-118","acc":1.45},{"x":3.984,"y":6.2,"den":1126,"id":"TR-119","acc":1.75},{"x":4.33,"y":6.2,"den":1126,"id":"TR-120","acc":1.94},{"x":4.677,"y":6.2,"den":1758,"id":"LD-86","acc":1.87},{"x":5.023,"y":6.2,"den":1758,"id":"LD-87","acc":1.75},{"x":5.369,"y":6.2,"den":1758,"id":"LD-88","acc":1.53},{"x":5.716,"y":6.2,"den":6018,"id":"DA-01","acc":1.34},{"x":6.062,"y":6.2,"den":6018,"id":"DA-02","acc":1.21},{"x":6.409,"y":6.2,"den":9486,"id":"PB-01","acc":1.18},{"x":6.755,"y":6.2,"den":9486,"id":"PB-02","acc":1.18},{"x":7.101,"y":6.2,"den":1641,"id":"HU-55","acc":1.14},{"x":7.448,"y":6.2,"den":5180,"id":"CS-01","acc":1.08},{"x":7.794,"y":6.2,"den":1641,"id":"HU-56","acc":1.04},{"x":8.141,"y":6.2,"den":1641,"id":"HU-57","acc":1.09},{"x":8.487,"y":6.2,"den":1641,"id":"HU-58","acc":1.23},{"x":8.833,"y":6.2,"den":463,"id":"AR-73","acc":1.3},{"x":9.18,"y":6.2,"den":463,"id":"AR-74","acc":1.41},{"x":9.526,"y":6.2,"den":463,"id":"AR-75","acc":1.58},{"x":9.873,"y":6.2,"den":463,"id":"AR-76","acc":1.81},{"x":10.219,"y":6.2,"den":463,"id":"AR-77","acc":2.07},{"x":2.771,"y":6.5,"den":1126,"id":"TR-121","acc":0.61},{"x":3.118,"y":6.5,"den":1126,"id":"TR-122","acc":0.85},{"x":3.464,"y":6.5,"den":1126,"id":"TR-123","acc":1.15},{"x":3.811,"y":6.5,"den":1126,"id":"TR-124","acc":1.44},{"x":4.157,"y":6.5,"den":2256,"id":"JD-01","acc":1.69},{"x":4.503,"y":6.5,"den":2256,"id":"JD-02","acc":1.61},{"x":4.85,"y":6.5,"den":6018,"id":"DA-03","acc":1.55},{"x":5.196,"y":6.5,"den":6018,"id":"DA-04","acc":1.4},{"x":5.543,"y":6.5,"den":6018,"id":"DA-05","acc":1.19},{"x":5.889,"y":6.5,"den":6018,"id":"DA-06","acc":0.99},{"x":6.235,"y":6.5,"den":9486,"id":"PB-03","acc":0.89},{"x":6.582,"y":6.5,"den":9486,"id":"PB-04","acc":0.88},{"x":6.928,"y":6.5,"den":10980,"id":"VR-01","acc":0.88},{"x":7.275,"y":6.5,"den":5180,"id":"CS-02","acc":0.83},{"x":7.621,"y":6.5,"den":5180,"id":"CS-03","acc":0.75},{"x":7.967,"y":6.5,"den":1641,"id":"HU-59","acc":0.76},{"x":8.314,"y":6.5,"den":1641,"id":"HU-60","acc":0.88},{"x":8.66,"y":6.5,"den":463,"id":"AR-78","acc":0.99},{"x":9.007,"y":6.5,"den":463,"id":"AR-79","acc":1.06},{"x":9.353,"y":6.5,"den":463,"id":"AR-80","acc":1.24},{"x":9.699,"y":6.5,"den":463,"id":"AR-81","acc":1.48},{"x":2.598,"y":6.8,"den":1126,"id":"TR-125","acc":0.26},{"x":2.944,"y":6.8,"den":1126,"id":"TR-126","acc":0.55},{"x":3.291,"y":6.8,"den":2256,"id":"JD-03","acc":0.86},{"x":3.637,"y":6.8,"den":2256,"id":"JD-04","acc":1.11},{"x":3.984,"y":6.8,"den":2256,"id":"JD-05","acc":1.39},{"x":4.33,"y":6.8,"den":2256,"id":"JD-06","acc":1.37},{"x":4.677,"y":6.8,"den":2256,"id":"JD-07","acc":1.28},{"x":5.023,"y":6.8,"den":6018,"id":"DA-07","acc":1.25},{"x":5.369,"y":6.8,"den":6018,"id":"DA-08","acc":1.06},{"x":5.716,"y":6.8,"den":6018,"id":"DA-09","acc":0.85},{"x":6.062,"y":6.8,"den":6018,"id":"DA-10","acc":0.65},{"x":6.409,"y":6.8,"den":9486,"id":"PB-05","acc":0.58},{"x":6.755,"y":6.8,"den":9486,"id":"PB-06","acc":0.58},{"x":7.101,"y":6.8,"den":5180,"id":"CS-04","acc":0.55},{"x":7.448,"y":6.8,"den":5180,"id":"CS-05","acc":0.5},{"x":7.794,"y":6.8,"den":5180,"id":"CS-06","acc":0.44},{"x":8.141,"y":6.8,"den":1641,"id":"HU-61","acc":0.53},{"x":8.487,"y":6.8,"den":463,"id":"AR-82","acc":0.69},{"x":8.833,"y":6.8,"den":463,"id":"AR-83","acc":0.72},{"x":9.18,"y":6.8,"den":463,"id":"AR-84","acc":0.9},{"x":9.526,"y":6.8,"den":463,"id":"AR-85","acc":1.15},{"x":9.873,"y":6.8,"den":463,"id":"AR-86","acc":1.45},{"x":2.425,"y":7.1,"den":1126,"id":"TR-127","acc":0.01},{"x":2.771,"y":7.1,"den":1126,"id":"TR-128","acc":0.27},{"x":3.118,"y":7.1,"den":1126,"id":"TR-129","acc":0.53},{"x":3.464,"y":7.1,"den":2256,"id":"JD-08","acc":0.79},{"x":3.811,"y":7.1,"den":2256,"id":"JD-09","acc":1.06},{"x":4.157,"y":7.1,"den":2256,"id":"JD-10","acc":1.09},{"x":4.503,"y":7.1,"den":2256,"id":"JD-11","acc":1.03},{"x":4.85,"y":7.1,"den":2256,"id":"JD-12","acc":0.95},{"x":5.196,"y":7.1,"den":6018,"id":"DA-11","acc":0.91},{"x":5.543,"y":7.1,"den":6018,"id":"DA-12","acc":0.71},{"x":5.889,"y":7.1,"den":6018,"id":"DA-13","acc":0.53},{"x":6.235,"y":7.1,"den":9486,"id":"PB-07","acc":0.3},{"x":6.582,"y":7.1,"den":9486,"id":"PB-08","acc":0.28},{"x":6.928,"y":7.1,"den":9486,"id":"PB-09","acc":0.29},{"x":7.275,"y":7.1,"den":5180,"id":"CS-07","acc":0.23},{"x":7.621,"y":7.1,"den":9486,"id":"PB-10","acc":0.17},{"x":7.967,"y":7.1,"den":463,"id":"AR-87","acc":0.19},{"x":8.314,"y":7.1,"den":463,"id":"AR-88","acc":0.4},{"x":8.66,"y":7.1,"den":463,"id":"AR-89","acc":0.39},{"x":9.007,"y":7.1,"den":463,"id":"AR-90","acc":0.56},{"x":9.353,"y":7.1,"den":463,"id":"AR-91","acc":0.85},{"x":9.699,"y":7.1,"den":463,"id":"AR-92","acc":1.16},{"x":10.046,"y":7.1,"den":463,"id":"AR-93","acc":1.5},{"x":2.944,"y":7.4,"den":1126,"id":"TR-130","acc":0.2},{"x":3.291,"y":7.4,"den":2256,"id":"JD-13","acc":0.49},{"x":3.637,"y":7.4,"den":2256,"id":"JD-14","acc":0.72},{"x":3.984,"y":7.4,"den":2256,"id":"JD-15","acc":0.8},{"x":4.33,"y":7.4,"den":2256,"id":"JD-16","acc":0.8},{"x":4.677,"y":7.4,"den":2256,"id":"JD-17","acc":0.69},{"x":5.023,"y":7.4,"den":2256,"id":"JD-18","acc":0.65},{"x":5.369,"y":7.4,"den":6018,"id":"DA-14","acc":0.57},{"x":5.716,"y":7.4,"den":6018,"id":"DA-15","acc":0.37},{"x":6.062,"y":7.4,"den":6018,"id":"DA-16","acc":0.19},{"x":6.409,"y":7.4,"den":14251,"id":"LL-01","acc":0.04},{"x":7.448,"y":7.4,"den":21874,"id":"ES-01","acc":0.04},{"x":7.794,"y":7.4,"den":8730,"id":"SE-01","acc":0.12},{"x":8.141,"y":7.4,"den":463,"id":"AR-94","acc":0.09},{"x":8.487,"y":7.4,"den":463,"id":"AR-95","acc":0.09},{"x":8.833,"y":7.4,"den":47,"id":"CF-01","acc":0.25},{"x":9.18,"y":7.4,"den":47,"id":"CF-02","acc":0.59},{"x":9.526,"y":7.4,"den":47,"id":"CF-03","acc":0.93},{"x":9.873,"y":7.4,"den":47,"id":"CF-04","acc":1.28},{"x":10.219,"y":7.4,"den":463,"id":"AR-96","acc":1.62},{"x":10.566,"y":7.4,"den":463,"id":"AR-97","acc":1.97},{"x":3.118,"y":7.7,"den":2256,"id":"JD-19","acc":0.18},{"x":3.464,"y":7.7,"den":2256,"id":"JD-20","acc":0.4},{"x":3.811,"y":7.7,"den":2256,"id":"JD-21","acc":0.52},{"x":4.157,"y":7.7,"den":2256,"id":"JD-22","acc":0.49},{"x":4.503,"y":7.7,"den":2256,"id":"JD-23","acc":0.48},{"x":4.85,"y":7.7,"den":2256,"id":"JD-24","acc":0.36},{"x":5.196,"y":7.7,"den":2256,"id":"JD-25","acc":0.36},{"x":5.543,"y":7.7,"den":6018,"id":"DA-17","acc":0.22},{"x":5.889,"y":7.7,"den":6018,"id":"DA-18","acc":0.03},{"x":6.235,"y":7.7,"den":21874,"id":"ES-02","acc":0.08},{"x":6.582,"y":7.7,"den":8730,"id":"SE-02","acc":0.24},{"x":6.928,"y":7.7,"den":8730,"id":"SE-03","acc":0.25},{"x":7.275,"y":7.7,"den":8730,"id":"SE-04","acc":0.1},{"x":7.621,"y":7.7,"den":8730,"id":"SE-05","acc":0.07},{"x":10.392,"y":7.7,"den":463,"id":"AR-98","acc":1.81},{"x":3.291,"y":8.0,"den":2256,"id":"JD-26","acc":0.07},{"x":3.637,"y":8.0,"den":2256,"id":"JD-27","acc":0.2},{"x":3.984,"y":8.0,"den":2256,"id":"JD-28","acc":0.21},{"x":4.33,"y":8.0,"den":2256,"id":"JD-29","acc":0.2},{"x":4.677,"y":8.0,"den":2256,"id":"JD-30","acc":0.13},{"x":5.023,"y":8.0,"den":2256,"id":"JD-31","acc":0.05},{"x":5.369,"y":8.0,"den":2256,"id":"JD-32","acc":0.1},{"x":5.716,"y":8.0,"den":8730,"id":"SE-06","acc":0.02},{"x":6.062,"y":8.0,"den":8730,"id":"SE-07","acc":0.22},{"x":6.409,"y":8.0,"den":8730,"id":"SE-08","acc":0.16},{"x":6.755,"y":8.0,"den":8730,"id":"SE-09","acc":0.1},{"x":10.566,"y":8.0,"den":463,"id":"AR-99","acc":2.03},{"x":10.912,"y":8.0,"den":47,"id":"CF-05","acc":2.37},{"x":11.258,"y":8.0,"den":47,"id":"CF-06","acc":2.71},{"x":11.605,"y":8.0,"den":47,"id":"CF-07","acc":3.05},{"x":5.889,"y":8.3,"den":8730,"id":"SE-10","acc":0.02},{"x":10.392,"y":8.3,"den":47,"id":"CF-08","acc":1.97}]};
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* mapa */
+const hp=(x,y,r)=>{let d='';for(let i=0;i<6;i++){const a=Math.PI/180*(60*i+30);d+=(i?'L':'M')+(x+r*Math.cos(a)).toFixed(3)+' '+(y+r*Math.sin(a)).toFixed(3)}return d+'Z'};
+const hs=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return (h%1000)/1000};
+const mx=Math.log(22000);
+const cl=['--hx0','--r1','--r2','--r3','--r4','--r5'];
+const vv=G.hex.map(h=>.6*Math.log(h.den+1)/mx+.4*hs(h.id)-.12*(h.acc>5?1:0)),so=[...vv].sort((a,b)=>a-b),qt=[.4,.66,.82,.92,.975].map(q=>so[Math.floor(q*so.length)]);
+const hx=G.hex.map((h,i)=>{const v=vv[i];let c=0;while(c<5&&v>=qt[c])c++;return`<path d="${hp(h.x,h.y,G.side*.97)}" fill="var(${cl[c]})" stroke="var(--bg)" stroke-width=".012" style="animation-delay:${(h.y*60|0)}ms"/>`}).join('');
+$('#hmap').innerHTML=`<defs><clipPath id="cpo"><path d="${G.out}"/></clipPath></defs><path d="${G.out}" fill="var(--pan)"/><g class="hxg" clip-path="url(#cpo)">${hx}</g>`+G.sec.map(s=>`<path d="${s.d}" fill="none" stroke="var(--ink)" stroke-width=".02" opacity=".7"/>`).join('')+`<path d="${G.out}" fill="none" stroke="var(--ink)" stroke-width=".035"/>`;
+
+/* preguntas */
+const Q=[['Concentración','¿Qué parte de los hexágonos reúne la mitad de los RLH, y se mantiene de un año a otro?'],['Tiempo','¿Cómo cambia por mes, día, franja horaria, feriados y vacaciones?'],['Repetición','¿Un robo eleva el riesgo de las viviendas cercanas? ¿Hasta qué distancia y por cuántos días?'],['Entorno','¿Qué condiciones medibles (CPTED, red vial, borde de cerro, exposición) se asocian a más RLH por vivienda?'],['Predicción','¿Qué índice o modelo concentra más casos futuros en menos superficie?'],['Registro','¿Qué parte de los hechos llega a Fiscalía y con qué desfase, por sector?']];
+$('#qs').innerHTML=Q.map((q,i)=>`<div><span class="num">${i+1}</span><b>${q[0]}</b><span class="sm mut">${q[1]}</span></div>`).join('');
+
+/* decisiones */
+const D=[['Antes del 21 dic','Plazo','Opción corta de 14 semanas como primera fase de la completa de 26','Cambia cuándo llega el índice y cuánto terreno lo respalda'],['Semana 1','Escalas de análisis','Predio para el ranking de predios vulnerables; manzana censal para GSE y población; hexágono de 200 m para repetición y terreno','Define qué índices se comparan y con qué denominador'],['Semana 2','Datos de otras unidades','Luminarias, «Encárganos tu casa», inspecciones domiciliarias y recorridos de AMSZO','Sin ellos faltan factores de entorno y medidas aplicadas'],['Semana 2','Víctimas y victimarios','Víctimas: repetición en el domicilio y modus operandi. Victimarios: distancia al delito y series. Ningún puntaje por persona','Son datos sensibles y marcan el límite de los modelos'],['Semana 8','Protocolo de terreno','Desde la vía pública, sin fotos de personas ni patentes, en 40 hexágonos con dos observadores','Toca la vida privada de los vecinos y ocupa a una segunda persona'],['Semana 18','Criterio de publicación','Supera por al menos 5 % a la regla simple; ficha y nota de límites obligatorias','Evita publicar un índice que no predice'],['Semana 22','Uso fuera del Observatorio','Solo agregados por sector o manzana; el ranking de predios queda en el panel interno','Evita estigmatizar sectores y exponer hogares']];
+$('#dec').insertAdjacentHTML('beforeend',D.map(d=>`<div class="dr"><span class="w">${d[0]}</span><b>${d[1]}</b><span>${d[2]}</span><span class="mut sm">${d[3]}</span></div>`).join(''));
+
+/* bases */
+const B=[['Cecoco (semanal)','Hechos con relato y coordenadas, incluidos los frustrados','La hora a veces es la del aviso'],['Carabineros (semanal)','Denuncias y detenciones que no pasan por Cecoco','Sin relato ni protocolo propio de limpieza'],['Base fusionada del Observatorio','Un registro por hecho, duplicados unidos a 200 m y 1 día','Revisar los casos sin coincidencia del geocodificador interno'],['Fiscalía (mensual)','Denuncia oficial y comparable; 24.150 casos 2024–2026','Desfase y cambios de formato'],['STOP y CEAD','Tasas para comparar con otras comunas','Sin detalle espacial'],['ENUSC','Cifra oculta de robos a hogares','Muestra comunal pequeña'],['Censo 2024 y sectores PLADECO','Viviendas, hogares, personas mayores, GSE por manzana','Unidades distintas del hexágono'],['Predios de la DOM','Tipo de vivienda, condominios, rol y manzana','Ya integrados; revisar fecha de corte'],['Cámaras (314), pórticos (42) y drones','Vigilancia formal','Cobertura horaria desconocida'],['Movilidad (paraderos, abril 2026)','Personas en la calle por hora y hexágono','Mide la calle, no la vivienda'],['Monitor de prensa','Modus operandi y casos de alto impacto','Sesgo hacia casos llamativos']];
+$('#tb').innerHTML=B.map(b=>`<tr><td><b>${b[0]}</b></td><td>${b[1]}</td><td class="mut">${b[2]}</td></tr>`).join('');
+const C=[['Encárganos tu casa (AMSZO)','Viviendas que quedarán vacías y fechas: exposición por ausencia'],['Inspecciones domiciliarias del Plan Comunal','Medidas ya aplicadas, para evaluar su efecto'],['Luminarias','Ubicación, tipo y fecha de recambio'],['Recorridos de patrullaje','Para que el modelo no aprenda solo dónde se patrulla']];
+$('#cap').innerHTML=C.map(c=>`<div class="cell" style="margin-bottom:12px"><b>${c[0]}</b><p class="sm mut" style="margin:2px 0 0">${c[1]}</p></div>`).join('')+'<p class="sm mut">Más la red vial y un modelo de elevación para pendiente, quebradas y borde de cerro.</p>';
+const A=['Calidad: geocodificación, precisión de la hora y duplicados','Serie mensual 2019–2026 con feriados y vacaciones','Día y franja con método aorístico','Concentración con curva de Lorenz y estabilidad anual','Puntos calientes Getis-Ord sobre tasas por vivienda','Repetición cercana: Knox a 100, 200 y 400 m; 7, 14 y 30 días','Repetición en el mismo domicilio, base del ranking de predios','Modus operandi desde el relato','Hecho frente a denuncia: porcentaje y desfase por sector','Tasa por 1.000 viviendas por manzana, sector y tipo de vivienda'];
+$('#eda').innerHTML=A.map((a,i)=>`<div style="display:grid;grid-template-columns:30px minmax(0,1fr);padding:7px 0;border-top:1px solid var(--rule);font-size:14.5px"><b style="color:var(--sl)">${i+1}</b><span>${a}</span></div>`).join('');
+
+/* escalas */
+const sq=(n,s,f)=>{let h='';for(let i=0;i<n;i++)for(let j=0;j<n;j++)h+=`<rect x="${4+i*s}" y="${4+j*s}" width="${s-4}" height="${s-4}" fill="${f(i,j)}"/>`;return h};
+const S1=`<svg viewBox="0 0 200 150">${sq(3,40,(i,j)=>i==1&&j==1?'var(--red)':'var(--pan)')}<rect x="4" y="4" width="116" height="116" fill="none" stroke="var(--ink)"/><text x="130" y="68" font-size="12" fill="var(--mut)">predio</text></svg>`;
+const S2=`<svg viewBox="0 0 200 150"><path d="M10 20 L120 10 L135 100 L25 120Z" fill="var(--r2)" stroke="var(--ink)"/><path d="M60 14 L75 112 M17 70 L128 58" stroke="var(--bg)" stroke-width="3"/><text x="145" y="68" font-size="12" fill="var(--mut)">manzana</text></svg>`;
+let h3='';[[40,40],[80,40],[60,74],[100,74],[20,74],[40,108],[80,108]].forEach((p,i)=>h3+=`<path d="${hp(p[0],p[1],22)}" fill="var(${['--r3','--r1','--r5','--r2','--r1','--r2','--r3'][i]})" stroke="var(--bg)" stroke-width="2"/>`);
+const S3=`<svg viewBox="0 0 200 150">${h3}<text x="130" y="78" font-size="12" fill="var(--mut)">hexágono 200 m</text></svg>`;
+$('#esc').innerHTML=[[S1,'Predio u hogar','Ranking de predios vulnerables: atributos del predio, robos previos en el mismo predio, robos recientes cercanos y CPTED de su frente.','Predios de la DOM, base fusionada, auditoría'],[S2,'Manzana censal','Exposición y contexto: viviendas, GSE, personas mayores y hogares unipersonales.','Censo 2024 y predios'],[S3,'Hexágono de 200 m','Repetición cercana, terreno de riesgo y el mapa del panel.','Base fusionada, red vial y relieve']].map(e=>`<div class="cell">${e[0]}<h3>${e[1]}</h3><p class="sm">${e[2]}</p><p class="sm mut">${e[3]}</p></div>`).join('');
+
+/* subíndices */
+const I=[['IE','Exposición','Cuántos objetivos hay y cuánto tiempo quedan solos: viviendas, casas, desocupadas, avisos de «Encárganos tu casa».','--sl'],['IRC','Repetición cercana','Robos de los últimos 14 a 30 días a 200–400 m, ponderados por cercanía; ventana fijada por Knox.','--red'],['ITR','Terreno de riesgo','Vías estructurantes, conectividad, pasajes sin salida, quebradas, borde de cerro y sitios eriazos.','--r5'],['IVS','Vulnerabilidad CPTED','Seis dimensiones de la auditoría de terreno y del barrido virtual.','--deep']];
+$('#idx').innerHTML=I.map(x=>`<div class="sb" style="--c:var(${x[3]})"><div class="ab">${x[0]}</div><b>${x[1]}</b><p>${x[2]}</p></div>`).join('')+'<div class="ar">→</div><div class="cmp"><div class="ab">IRLH</div><b>Índice compuesto</b><p>Pesos de la evidencia o pesos de los datos; queda el que mejor predice los casos de 2026.</p></div>';
+
+/* CPTED */
+const P=[['Vigilancia natural','Ventanas hacia la calle; cierre transparente o muro ciego de más de 1,8 m; vegetación que tapa la vista',2],['Control de acceso','Condominio cerrado, portón, portería o guardia; accesos por fondo o quebrada',1],['Endurecimiento','Rejas en ventanas, cerco eléctrico, alarma o cámara visibles',2],['Iluminación','Luminarias cada 100 m, luminarias apagadas y luz medida de noche',0],['Mantención y territorialidad','Basura, rayados o sitio abandonado, y señales de cuidado',1],['Actividad y guardianes','Personas en la calle por hora y usos que generan presencia',1]];
+$('#cp').innerHTML=P.map(p=>`<div><b>${p[0]}</b><div class="sc" aria-label="Ejemplo: ${p[2]} de 2">${[0,1].map(i=>`<i class="${i<p[2]?'f':''}"></i>`).join('')}</div><p>${p[1]}</p></div>`).join('')+'<p class="sm" style="grid-column:1/-1;color:#b8cad3;border:0;margin:0">Las barras muestran un tramo de ejemplo: 7 de 12 puntos, con la iluminación como dimensión débil.</p>';
+
+/* evidencia */
+const V=[['Repetición cercana (Townsley y otros, 2003)','Cerca de una vivienda robada el riesgo sube por un tiempo','Prueba de Knox y alerta tras cada RLH'],['Repetición y puntos calientes (Chainey y otros)','Al menos la mitad de las repeticiones cae fuera de los puntos calientes','La alerta se suma al mapa, no lo reemplaza'],['Hipótesis de la seguridad (Tseloni y otros, 2017)','Cerraduras e iluminación explican la caída del robo forzado','Ítems de endurecimiento e iluminación'],['Permeabilidad vial (Johnson y Bowers, 2010)','Más riesgo con más permeabilidad; menos en pasajes sin salida','Tipo de calle, conectividad y distancia a vías'],['Terreno de riesgo (Caplan y otros, 2011)','Capas del entorno combinadas anticipan dónde se repite el delito','Subíndice ITR con capas de la comuna'],['Observación sistemática (Sampson y Raudenbush, 1999)','La observación estandarizada por tramo da escalas confiables','Instrumento con dos observadores'],['Revisión de CPTED (Cozens y otros, 2005)','Evidencia creciente, no concluyente','Cada principio se prueba contra los datos']];
+$('#ev').innerHTML=V.map(v=>`<tr><td><b>${v[0]}</b></td><td>${v[1]}</td><td class="mut">${v[2]}</td></tr>`).join('');
+const R=[['Semana 1','Búsquedas','Una por familia: repetición cercana, terreno y aprendizaje automático, modelos de conteo y jerárquicos, evaluación de CPTED; más SciELO.'],['Semanas 1 y 2','Pendientes','La búsqueda de near repeat ya exportada, 107 ítems de B1 y las familias F10 a F13.'],['Semanas 2 a 4','Cribado','Títulos y resúmenes, con un segundo revisor en el 20 %; acuerdo mínimo de 0,7.'],['Semanas 4 a 6','Extracción','Factor, medida, efecto y calidad del diseño. Sale la tabla de evidencia que fija signo y peso inicial.']];
+$('#rv').innerHTML=R.map(r=>`<div><span class="w">${r[0]}</span><b>${r[1]}</b><p>${r[2]}</p></div>`).join('');
+
+/* modelos */
+const M=[['Reglas simples','Valla mínima: últimas 8 semanas y mismo mes del año anterior','Hexágono × semana',8],['Knox y alerta prospectiva','Cuánto y por cuánto tiempo sube el riesgo tras un robo','Pares de hechos',20],['SARIMA o Poisson con calendario','Cuántos RLH habrá el próximo mes','Comuna y sector × mes',34],['Terreno de riesgo (RTM)','Qué combinación de capas anticipa el RLH','Celda de 50 a 100 m',42],['Binomial negativa multinivel','Qué factores del entorno se asocian a más RLH; fija los pesos de los datos','Hexágono × año',55],['Series interrumpidas o diferencias en diferencias','Si una medida funcionó','Lugar frente a comparables',58],['Distancia al delito','Qué tan lejos se desplazan los autores conocidos; sin puntajes por persona','Pares residencia–hecho',48],['Logística multinivel y supervivencia','Qué predios tienen más probabilidad de robo y cuándo se repite','Predio dentro de manzana',72],['Bosque aleatorio o boosting con SHAP','Si captar interacciones mejora la predicción','Hexágono × mes',88]];
+$('#ld').innerHTML=M.map((m,i)=>`<div class="lr"><div><b>${m[0]}</b><div class="u">${m[2]}</div></div><span>${m[1]}</span><div class="bar" aria-hidden="true"><i style="--w:${m[3]}%;animation-delay:${i*80}ms"></i></div></div>`).join('');
+
+/* temporal */
+const T=[['Meses y años','¿Sube o baja, y en qué meses se repite el alza?','STL, índice estacional, tasa por vivienda; SARIMA o Poisson',1],['Semana y calendario','¿Qué días concentran robos; qué pasa en feriados y vacaciones?','Chi cuadrado, días equivalentes, regresión de calendario',.8],['Hora','¿A qué hora ocurre si solo se conoce un rango?','Análisis aorístico y mapa de calor día × franja',.6],['Días después de un robo','¿Sube el riesgo cerca y por cuánto tiempo?','Prueba de Knox con permutaciones; ST-DBSCAN',.45],['Seguimiento','¿Es un cambio real; funcionó una medida?','Rango esperado, CUSUM, series interrumpidas, brecha hecho–denuncia',.3]];
+$('#tz').innerHTML=T.map(t=>`<div><div class="lv" style="--o:${t[3]}"></div><b>${t[0]}</b><p class="q">${t[1]}</p><p class="t">${t[2]}</p></div>`).join('');
+const H=[2,1.5,1,1,1,1.5,2.5,4,6,7.5,8.5,9,9,9.5,10,10,9.5,8,6,4.5,3.5,3,2.5,2];
+$('#hr').innerHTML=H.map((v,i)=>`<i class="${v>=8.5?'x':''}" style="--h:${v*10}%"></i>`).join('');
+
+/* validación */
+const VB=[['Índice compuesto',3.4,'--red'],['Repetición cercana',2.9,'--r3'],['Regla últimas 8 semanas',2.6,'--sl'],['Al azar',1,'--rule']];
+$('#vs').innerHTML=VB.map(v=>`<div class="vb" style="--c:var(${v[2]})"><span>${v[0]}</span><div class="t"><i style="--w:${v[1]/3.6*100}%"></i></div><b>${v[1].toFixed(1).replace('.',',')}</b></div>`).join('')+'<p class="sm mut" style="margin:4px 0 0">PAI ficticio. El valor 1 equivale a elegir hexágonos al azar.</p>';
+const VR=[['Separación temporal','Entreno con 2019–2025, pruebo con 2026 y luego mes a mes'],['Separación espacial','Dejo fuera un sector a la vez'],['Sesgo de patrullaje','Controlo por recorridos de AMSZO y por la fuente del caso'],['Estabilidad','El 5 % superior no cambia más de un tercio entre meses sin razón'],['Ficha por modelo','Pregunta, datos, candidatos, métricas, límites y versión']];
+$('#vr').innerHTML=VR.map(v=>`<tr><td><b>${v[0]}</b></td><td>${v[1]}</td></tr>`).join('');
+
+/* panel */
+const W=[['Mapa de riesgo','Capas IRLH por hexágono y manzana, ranking de predios con su ficha y alerta de repetición cercana','Estimado','--r4'],['Entornos residenciales','Tipología con su tasa observada, dimensiones CPTED débiles y medidas sugeridas','Observado y estimado','--sl'],['Calendario','Efecto de feriados, fines de semana largos y vacaciones','Observado','--deep'],['Pronóstico','Serie mensual de hechos y denuncias con rango de 80 %','Pronóstico','--r5'],['Modelos','Ficha de cada modelo, PAI frente a la regla simple y versión','Ficha','--mut'],['Medidas','Auditoría como pauta y evaluación de medidas aplicadas','Observado','--deep'],['Geoagente','Pedidos como «ficha de entorno de La Dehesa Antigua» con los nuevos índices','Según el dato','--mut'],['Formato común','Cada resultado lleva modelo, versión, fecha de corte y control','Todos','--mut']];
+$('#vw').innerHTML=W.map(w=>`<div><b>${w[0]}</b><p>${w[1]}</p><span class="tg" style="--c:var(${w[3]})">${w[2]}</span></div>`).join('');
+
+/* gantt */
+const OP=[['Opción corta','14 semanas · 21 dic 2026 → 26 mar 2027',14,'2026-12-21',[['Protocolo y pedidos de datos','--mut',0,1],['Revisión bibliográfica','--sl',0,5],['Base RLH y análisis exploratorio','--sl',0,5],['Barrido virtual CPTED','--r3',3,5],['Subíndices e índice compuesto','--deep',5,5],['Modelos esenciales y ranking de predios','--deep',7,5],['Piloto de terreno, 40 hexágonos','--r3',10,2],['Integración al panel','--red',11,3]],[['Índice supera la regla simple',9.6],['Publicación en el panel',13.6,1]]],['Opción completa','26 semanas · 4 ene → 2 jul 2027',26,'2027-01-04',[['Protocolo y pedidos de datos','--mut',0,2],['Revisión bibliográfica','--sl',0,6],['Base RLH y análisis exploratorio','--sl',2,6],['Barrido virtual CPTED','--r3',4,4],['Subíndices e índice compuesto','--deep',6,7],['Piloto de terreno, 40 hexágonos','--r3',8,3],['Despliegue de terreno','--r3',11,6],['Modelos y tipología de entornos','--deep',13,7],['Integración al panel','--red',17,6],['Informe final y comité','--mut',22,4]],[['Confiabilidad 0,7 o más',10.6],['Publicación en el panel (11 jun)',22.6,1]]]];
+const fm=d=>{const s=d.toLocaleDateString('es-CL',{month:'short',timeZone:'UTC'}).replace('.','');return s[0].toUpperCase()+s.slice(1)};
+$('#gs').innerHTML=OP.map((o,k)=>{const W=o[2],pc=w=>(w/W*100).toFixed(2)+'%',s=new Date(o[3]+'T12:00:00Z');let mo='';for(let m=1;m<8;m++){const d=new Date(Date.UTC(s.getUTCFullYear(),s.getUTCMonth()+m,1)),w=(d-s)/6048e5;if(w>0&&w<W)mo+=`<span class="mo" style="left:${pc(w)}">${fm(d)}</span>`}
+return`<div class="gt"><h3>${o[0]}<small>${o[1]}</small></h3><div class="gr gh"><span></span><div class="tl">${mo}</div></div>`+o[4].map((t,i)=>`<div class="gr"><span>${t[0]}</span><div class="tl"><div class="b" style="--c:var(${t[1]});left:${pc(t[2])};width:${pc(t[3])};animation-delay:${i*70}ms"></div></div></div>`).join('')+o[5].map(m=>`<div class="gr ms"><span>◆ ${m[0]}</span><div class="tl"><div class="m${m[2]?' ac':''}" style="left:${pc(m[1])}"></div></div></div>`).join('')+'</div>'}).join('');
+$('#lgd').innerHTML=[['--sl','Datos y evidencia'],['--r3','Terreno CPTED'],['--deep','Índices y modelos'],['--red','Panel'],['--mut','Gestión']].map(l=>`<span><i style="--c:var(${l[0]})"></i>${l[1]}</span>`).join('');
+const O=[['Índice en el panel','26 de marzo de 2027','11 de junio de 2027'],['CPTED en terreno','Barrido virtual de toda la comuna y piloto de 40 hexágonos','Piloto y despliegue en hexágonos residenciales priorizados, más una muestra al azar'],['Validación','Enero a octubre de 2026; se repite en abril con el año completo','Con todo 2026'],['Modelos','Siete: reglas simples, Knox, binomial negativa, RTM, boosting, logística por predio y SARIMA','Los nueve candidatos'],['Tipología y distancia al delito','Pasan a la segunda versión','Incluidas'],['Ayuda del equipo','Observador solo en el piloto','Observador en piloto y despliegue'],['Conviene si','El índice hace falta antes de abril para la planificación operativa','El índice va a respaldar inversiones en luminarias, cámaras o medidas']];
+$('#op').innerHTML=O.map(o=>`<tr><td><b>${o[0]}</b></td><td>${o[1]}</td><td>${o[2]}</td></tr>`).join('');
+
+/* riesgos */
+const K=[['Pocos casos por predio o hexágono','Índices inestables y falsos puntos calientes','Probabilidades suavizadas por manzana y tasas suavizadas en los mapas'],['El registro depende de quién llama y dónde se patrulla','El modelo aprende la vigilancia, no el delito','Control por recorridos y fuente; contraste con Fiscalía y ENUSC'],['Sesgo de denuncia por sector','Barrios con guardia privada informan por otras vías','Medir la brecha hecho–denuncia antes de comparar sectores'],['Desplazamiento','La medida mueve el robo a la cuadra vecina','Las evaluaciones incluyen una zona de borde'],['Datos sensibles en el panel','Exposición si un acceso queda abierto','Ingreso por lista de correos y exportaciones agregadas'],['Ranking de predios mal leído','Un hogar queda marcado fuera de contexto','Ficha por predio con factores y medidas; no se entrega a terceros'],['Estigmatización','Un sector queda marcado como «peligroso»','Fuera del Observatorio, solo agregados con nota de límites'],['Terreno y vida privada','Observar viviendas incomoda a los vecinos','Solo desde la vía pública, credencial visible, sin fotos de personas ni interiores'],['Febrero','Baja disponibilidad del equipo','Trabajo de escritorio: barrido virtual y análisis exploratorio']];
+$('#rk').innerHTML=K.map(k=>`<div><b>${k[0]}</b><div class="e">${k[1]}</div><p>${k[2]}</p></div>`).join('');
+
+/* cierre */
+const N=[['Esta semana','Visto bueno al plazo','La jefatura elige la opción corta o la completa; con la corta, el trabajo parte el 21 de diciembre.'],['Semanas 1 y 2','Protocolo y pedidos','Protocolo, diccionario de variables y pedidos de luminarias, «Encárganos tu casa», inspecciones y recorridos.'],['Semana 1','Búsquedas en el revisor','Búsquedas por familia de modelos y retomar los pendientes del cribado.']];
+$('#nx').innerHTML=N.map(n=>`<div><span class="w">${n[0]}</span><b>${n[1]}</b><p>${n[2]}</p></div>`).join('');
+const RF=['Townsley, Homel y Chaseling (2003). Infectious burglaries: a test of the near repeat hypothesis. British Journal of Criminology, 43(3).','Chainey y otros. Examining the extent to which repeat and near repeat patterns can prevent crime. UCL.','Tseloni, Farrell, Thompson, Evans y Tilley (2017). Domestic burglary drop and the security hypothesis. Crime Science, 6.','Johnson y Bowers (2010). Permeability and burglary risk: are cul-de-sacs safer? Journal of Quantitative Criminology, 26(1).','Caplan, Kennedy y Miller (2011). Risk terrain modeling. Justice Quarterly, 28(2).','Sampson y Raudenbush (1999). Systematic social observation of public spaces. American Journal of Sociology, 105(3).','Cozens, Saville y Hillier (2005). CPTED: a review and modern bibliography. Property Management, 23(5).'];
+$('#rf').innerHTML=RF.map(r=>`<li>${E(r)}</li>`).join('');
+
+/* navegación */
+const SS=[...document.querySelectorAll('section[data-t]')];
+$('#nav').innerHTML=SS.map(s=>`<a href="#${s.id}">${s.dataset.t}</a>`).join('');
+const LK=[...document.querySelectorAll('#nav a')];
+let cur=0;
+const upd=()=>{const y=scrollY+innerHeight*.35;let i=0;SS.forEach((s,k)=>{if(s.offsetTop<=y)i=k});cur=i;LK.forEach((a,k)=>a.classList.toggle('on',k===i));const n=$('#nav'),a=LK[i];if(a.offsetLeft<n.scrollLeft||a.offsetLeft+a.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-24;$('#ct').textContent=(i+1)+' / '+SS.length;const H=document.documentElement.scrollHeight-innerHeight;$('#pg').style.width=(H>0?scrollY/H*100:0)+'%'};
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+const go=d=>{const i=Math.max(0,Math.min(SS.length-1,cur+d));SS[i].scrollIntoView()};
+$('#pv').onclick=()=>go(-1);$('#nxb').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}});
+upd();
+}
+</script>
+</body>
+</html>
